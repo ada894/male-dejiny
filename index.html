@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Malé dějiny ze šuplíku</title>
+<meta name="claude:search" content="Školní web o malých a velkých dějinách 20. století s literárními díly. Úvodní stránka je šuplík se svítící klíčovou dírkou, kterou se vstupuje do noční Ulice času s devíti domy od roku 1914 do 1989. Obsahuje sbírku předmětů, studijní stránky, časovou osu, kartičky, pexeso, pracovní list a 3D hry a únikovky.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&family=Caveat:wght@500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--night:#0b0b0e;--wood:#2a1a10;--paper:#ece2cc;--ink:#1d1a15;--gold:#c9a24a;--glow:#f2c066;--mut:#a3978a;--red:#a8382a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--night);color:var(--paper);font:17px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+a{color:var(--glow)}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{line-height:1.08;font-weight:600;margin:0 0 .3em}
+.mono{font-family:"Courier Prime",monospace;font-size:13px;letter-spacing:.06em}
+.wrap{max-width:1140px;margin:0 auto;padding:0 18px}
+.view{display:none;min-height:100vh}
+.view.on{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#nav{position:sticky;top:0;z-index:40;background:rgba(11,11,14,.92);border-bottom:1px solid #2a241b;display:none;backdrop-filter:blur(6px)}
+#nav.on{display:block}
+#nav .wrap{display:flex;align-items:center;gap:14px;min-height:56px;flex-wrap:wrap}
+#nav .brand{display:flex;align-items:center;gap:8px;color:var(--paper);text-decoration:none;font-size:19px;font-weight:600;margin-right:auto}
+#nav .links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#nav .links a{flex:none;color:var(--paper);text-decoration:none;padding:8px 10px;font-size:16px;border-bottom:2px solid transparent}
+#nav .links a.cur{border-color:var(--gold);color:var(--glow)}
+@media(max-width:700px){#nav .wrap{gap:4px;padding-top:6px}#nav .links{width:100%;padding-bottom:4px}#nav .links a{font-size:15px;padding:6px 8px}}
+</style>
+<nav id="nav"><div class="wrap">
+  <a class="brand" href="#uvod"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><circle cx="11" cy="10" r="7" fill="#f2c066"/><path d="M7 14h8l2 14H5z" fill="#f2c066"/></svg>Malé dějiny ze šuplíku</a>
+  <div class="links">
+    <a href="#ulice">Ulice času</a><a href="#suplik">Šuplík</a><a href="#osa">Časová osa</a><a href="#materialy">Materiály</a><a href="#vize">O projektu</a>
+  </div>
+</div></nav>
+
+<!-- ============ ÚVOD ============ -->
+<style>
+#uvod{position:relative;height:100vh;height:100dvh;overflow:hidden;background:#060608}
+#behind{position:absolute;inset:0;transform:scale(2.4);transform-origin:50% 46%;transition:transform 2.8s cubic-bezier(.6,0,.25,1),filter 2.8s;filter:brightness(.6)}
+#behind svg{width:100%;height:100%;display:block}
+#front{position:absolute;inset:0;transform-origin:50% 46%;transition:transform 2.8s cubic-bezier(.65,0,.3,1)}
+#front svg{width:100%;height:100%;display:block}
+#door{transform-box:fill-box;transform-origin:left center;transition:transform 1s ease-in-out}
+#key{transition:transform .9s cubic-bezier(.3,0,.2,1),opacity .3s;transform:translateX(260px);transform-origin:860px 450px}
+#uvodTxt{position:absolute;left:0;right:0;top:63%;text-align:center;transition:opacity .8s;padding:0 16px}
+#uvodTxt h1{font-size:clamp(34px,6vw,64px);color:#efe2c4;text-shadow:0 2px 20px #000}
+#uvodTxt p{margin:0 0 18px;color:#cdbf9f;font-style:italic;font-size:clamp(17px,2vw,21px)}
+.unlock{background:transparent;color:#f3e4c0;border:1px solid var(--gold);padding:.6em 1.8em;font-size:20px;min-height:48px;letter-spacing:.04em}
+.unlock:hover{background:rgba(201,162,74,.16)}
+#uvodSkip{display:block;margin:12px auto 0;background:none;border:0;color:var(--mut);font-size:15px;text-decoration:underline;min-height:40px}
+#keyGlow{animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{opacity:.55}}
+</style>
+<section id="uvod" class="view" aria-label="Úvod">
+  <div id="behind"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect width="1600" height="900" fill="#0b1220"/>
+    <circle cx="1120" cy="170" r="46" fill="#cfd7e6" opacity=".18"/>
+    <g fill="#10151d"><rect x="0" y="260" width="300" height="420"/><rect x="300" y="200" width="260" height="480"/><rect x="560" y="300" width="230" height="380"/><rect x="790" y="230" width="250" height="450"/><rect x="1040" y="280" width="270" height="400"/><rect x="1310" y="210" width="290" height="470"/></g>
+    <g fill="#0d1118"><polygon points="300,200 430,140 560,200"/><polygon points="790,230 915,170 1040,230"/><polygon points="1310,210 1455,150 1600,210"/></g>
+    <g fill="#e2a84a"><rect x="60" y="330" width="34" height="50"/><rect x="180" y="440" width="34" height="50"/><rect x="350" y="280" width="30" height="46"/><rect x="470" y="390" width="30" height="46"/><rect x="840" y="300" width="30" height="46"/><rect x="980" y="420" width="30" height="46"/><rect x="1100" y="350" width="32" height="48"/><rect x="1380" y="290" width="32" height="48"/><rect x="1500" y="420" width="32" height="48"/></g>
+    <g fill="#232833"><rect x="120" y="330" width="34" height="50"/><rect x="620" y="360" width="30" height="46"/><rect x="900" y="300" width="30" height="46"/><rect x="1230" y="440" width="32" height="48"/></g>
+    <rect x="640" y="540" width="70" height="140" fill="#3b2a1c"/><circle cx="700" cy="610" r="3" fill="#f2c066"/>
+    <circle cx="675" cy="575" r="6" fill="#f2c066"/><circle cx="675" cy="575" r="20" fill="#f2c066" opacity=".2"/>
+    <rect x="0" y="680" width="1600" height="220" fill="#15171c"/>
+    <polygon points="700,680 900,680 1250,900 350,900" fill="#1c1f25"/>
+    <g stroke="#363b45" stroke-width="5"><line x1="230" y1="680" x2="230" y2="430"/><line x1="1220" y1="680" x2="1220" y2="430"/></g>
+    <g fill="#f6d27a"><circle cx="230" cy="424" r="11"/><circle cx="1220" cy="424" r="11"/></g>
+    <g fill="#f6d27a" opacity=".12"><circle cx="230" cy="424" r="60"/><circle cx="1220" cy="424" r="60"/><ellipse cx="230" cy="690" rx="90" ry="12"/><ellipse cx="1220" cy="690" rx="90" ry="12"/></g>
+    <g fill="#08080a"><rect x="780" y="590" width="16" height="80"/><circle cx="788" cy="580" r="10"/><path d="M772 600 L780 596 L780 640 L770 640 Z"/></g>
+    <circle cx="804" cy="628" r="6" fill="#f6c45e"/><circle cx="804" cy="628" r="22" fill="#f6c45e" opacity=".22"/>
+    <g stroke="#8ea0c0" stroke-width="1.5" opacity=".25">
+      <line x1="80" y1="40" x2="70" y2="110"/><line x1="260" y1="140" x2="250" y2="210"/><line x1="480" y1="60" x2="470" y2="130"/><line x1="700" y1="120" x2="690" y2="190"/><line x1="900" y1="40" x2="890" y2="110"/><line x1="1080" y1="160" x2="1070" y2="230"/><line x1="1300" y1="70" x2="1290" y2="140"/><line x1="1500" y1="130" x2="1490" y2="200"/><line x1="380" y1="520" x2="370" y2="590"/><line x1="1000" y1="560" x2="990" y2="630"/>
+    </g>
+  </svg></div>
+  <div id="front"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <mask id="hole"><rect width="1600" height="900" fill="#fff"/><path id="kh" d="M786 470 L814 470 L810.5 435 A22 22 0 1 0 789.5 435 Z" fill="#000"/></mask>
+      <clipPath id="kc"><path d="M786 470 L814 470 L810.5 435 A22 22 0 1 0 789.5 435 Z"/></clipPath>
+      <linearGradient id="wd" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2e1d12"/><stop offset="1" stop-color="#1c120b"/></linearGradient>
+      <radialGradient id="pl" cx=".45" cy=".35" r=".8"><stop offset="0" stop-color="#c79d4c"/><stop offset=".6" stop-color="#8f6a2c"/><stop offset="1" stop-color="#5e4419"/></radialGradient>
+      <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd27a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient>
+    </defs>
+    <g mask="url(#hole)">
+      <rect width="1600" height="900" fill="url(#wd)"/>
+      <g stroke="#160d07" stroke-width="3" opacity=".8"><line x1="0" y1="120" x2="1600" y2="128"/><line x1="0" y1="250" x2="1600" y2="242"/><line x1="0" y1="660" x2="1600" y2="668"/><line x1="0" y1="790" x2="1600" y2="782"/></g>
+      <g stroke="#3a2618" stroke-width="1.2" opacity=".6" fill="none"><path d="M0 170 Q400 160 800 176 T1600 168"/><path d="M0 200 Q500 214 900 196 T1600 206"/><path d="M0 710 Q400 700 820 716 T1600 706"/><path d="M0 740 Q500 752 900 736 T1600 744"/></g>
+      <rect x="60" y="60" width="1480" height="780" fill="none" stroke="#120a05" stroke-width="10"/>
+      <rect x="74" y="74" width="1452" height="752" fill="none" stroke="#3b2717" stroke-width="2"/>
+      <rect x="690" y="345" width="220" height="190" rx="14" fill="url(#pl)"/>
+      <rect x="702" y="357" width="196" height="166" rx="10" fill="none" stroke="#e1c27c" stroke-width="2" opacity=".7"/>
+      <g fill="#4a3412"><circle cx="712" cy="367" r="5"/><circle cx="888" cy="367" r="5"/><circle cx="712" cy="513" r="5"/><circle cx="888" cy="513" r="5"/></g>
+    </g>
+    <circle id="keyGlow" cx="800" cy="450" r="90" fill="url(#gl)"/>
+    <g clip-path="url(#kc)"><rect id="door" x="786" y="410" width="28" height="62" fill="#3d2414"/><circle cx="809" cy="452" r="1.6" fill="#e1c27c"/></g>
+    <g id="key" opacity="0">
+      <rect x="814" y="447" width="90" height="7" fill="#b18c43"/><rect x="826" y="454" width="8" height="10" fill="#b18c43"/><rect x="840" y="454" width="6" height="7" fill="#b18c43"/>
+      <circle cx="925" cy="450" r="22" fill="none" stroke="#b18c43" stroke-width="8"/>
+    </g>
+  </svg></div>
+  <div id="uvodTxt">
+    <h1>Malé dějiny ze šuplíku</h1>
+    <p>Muzeum malých dějin 20. století · 1914–1989</p>
+    <button class="unlock" id="btnUnlock">Odemknout</button>
+    <button id="uvodSkip">Přeskočit úvod</button>
+  </div>
+</section>
+
+<!-- ============ ULICE ============ -->
+<style>
+#ulice{background:linear-gradient(#070b14,#121722 60%,#0d0e11)}
+.uhead{padding-top:30px;padding-bottom:10px}
+.uhead h2{font-size:clamp(32px,5vw,50px)}
+.uhead p{max-width:680px;color:#cdbf9f;margin:.2em 0}
+.watch{display:flex;gap:14px;align-items:flex-start;max-width:720px;margin:18px 0 6px;background:rgba(20,18,14,.8);border:1px solid #3a3226;padding:12px 14px}
+.watch svg{flex:none}
+.watch p{margin:0;font-style:italic;font-size:19px}
+.watch b{font-style:normal;font-family:"Courier Prime",monospace;font-weight:400;font-size:12px;color:var(--gold);display:block}
+#street{overflow-x:auto;scroll-snap-type:x proximity;padding:10px 0 18px;scrollbar-color:#3a3226 transparent}
+#streetIn{display:flex;align-items:flex-end;gap:0;width:max-content;padding:0 18px}
+.house{scroll-snap-align:center;position:relative;width:200px;text-align:center;flex:none}
+.house svg{display:block;width:200px;height:300px}
+.house .yr{font-family:"Courier Prime",monospace;font-size:14px;color:var(--gold);margin-top:6px}
+.house .nm{font-size:17px;line-height:1.2;min-height:2.4em;padding:0 8px}
+.house .st{font-family:"Courier Prime",monospace;font-size:11px;color:var(--mut)}
+.house a{position:absolute;inset:0;z-index:2;border-radius:2px}
+.house a:focus-visible{outline:2px solid var(--glow)}
+.house:hover .door{fill:#4c3220}
+.ground{height:14px;background:#1b1d22;border-top:2px solid #2a2d33;margin:0 18px}
+.ulegend{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;color:var(--mut);margin:10px 0 0}
+.ulegend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.ucta{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 40px}
+.btn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:var(--paper);border:1px solid var(--gold);padding:.5em 1.2em;min-height:46px;text-decoration:none;font-size:18px}
+.btn:hover{background:rgba(201,162,74,.14)}
+.btn.solid{background:var(--gold);color:#1b140a;border-color:var(--gold)}
+.small{font-size:14px;color:var(--mut)}
+</style>
+<section id="ulice" class="view" aria-label="Ulice času">
+  <div class="wrap uhead">
+    <div class="mono" style="color:var(--gold)">Ulice času · 1914 → 1989</div>
+    <h2>Každý dům je jeden rok, za každými dveřmi jeden předmět</h2>
+    <p>Ulice vede od první světové války až k sametové revoluci. Domy se po cestě mění a ulice postupně světlá. Kde na dveřích svítí klíčová dírka, je místnost otevřená.</p>
+    <div class="watch"><svg width="46" height="64" viewBox="0 0 46 64" aria-hidden="true"><circle cx="20" cy="10" r="7" fill="#2a2620"/><path d="M10 20h20l4 40H6z" fill="#2a2620"/><circle cx="38" cy="40" r="5" fill="#f2c066"/><circle cx="38" cy="40" r="11" fill="#f2c066" opacity=".25"/></svg>
+      <p><b>Hlídač</b>„Tohle všechno někdo schoval do šuplíku, aby se to nezapomnělo. Tady máš klíč. Projdi to, dům po domu.“</p></div>
+  </div>
+  <div id="street"><div id="streetIn"></div><div class="ground"></div></div>
+  <div class="wrap">
+    <div class="ulegend"><span><i style="background:var(--glow)"></i>otevřeno</span><span><i style="background:#8a6a3a"></i>rozpracováno</span><span><i style="background:#3a3a40"></i>připravujeme</span><span>Ulici posouvej do strany.</span></div>
+    <div class="ucta">
+      <a class="btn solid" href="https://claude.ai/artifact/TWgLeJ9u18k97fLDWabTHM" target="_blank" rel="noopener">Projít 3D ulici s hlídačem ↗</a>
+      <a class="btn" href="#suplik">Otevřít šuplík se sbírkou</a>
+    </div>
+    <p class="small">3D ulice se otevře zvlášť. Ukazuje roky 1914 a 1942, další úseky ulice přibývají.</p>
+  </div>
+</section>
+
+<!-- ============ ŠUPLÍK ============ -->
+<style>
+#suplik{background:#0d0b09}
+.drw{margin:18px auto 40px;max-width:1040px;padding:0 14px}
+.box3{background:#2b1b10;border:10px solid #1a0f08;box-shadow:inset 0 0 60px #000,0 30px 60px #000;padding:18px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:640px){.box3{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px;border-width:7px}}
+.slot{position:relative;background:#1f140c;border:1px solid #3a2617;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:12px 8px;color:var(--paper);text-decoration:none;transition:background .3s}
+.slot:hover{background:#2c1d12}
+.slot svg{width:110px;height:90px}
+.slot .tag{position:absolute;right:8px;top:8px;background:#e8ddc4;color:#1d1a15;font-family:"Courier Prime",monospace;font-size:11px;padding:2px 6px;transform:rotate(3deg)}
+.slot .nm{font-size:19px;line-height:1.15;margin-top:6px}
+.slot .au{font-size:14px;color:var(--mut);font-style:italic}
+.slot.locked svg{opacity:.35}
+.slot.locked .nm{color:#8d826f}
+.slot .seen{position:absolute;left:8px;top:8px;font-family:"Courier Prime",monospace;font-size:11px;color:var(--glow)}
+.plate{margin:0 auto -6px;width:max-content;background:#a07a38;color:#20170a;padding:4px 18px;font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:.12em;position:relative;z-index:1}
+</style>
+<section id="suplik" class="view" aria-label="Šuplík se sbírkou">
+  <div class="wrap uhead">
+    <div class="mono" style="color:var(--gold)">Sbírka · 9 předmětů</div>
+    <h2>Šuplík</h2>
+    <p>Každý předmět vypráví malý příběh a otevírá velké dějiny a jedno literární dílo. Klikni na předmět a otevře se jeho stránka s hrou, výkladem a materiály.</p>
+  </div>
+  <div class="drw"><div class="plate">INV. Č. 0001–0009</div><div class="box3" id="slots"></div></div>
+</section>
+
+<!-- ============ PŘEDMĚT ============ -->
+<style>
+#predmet{background:#0e0d0b}
+.phero{background:#16130f;border-bottom:1px solid #2a241b}
+.phero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:30px;padding-bottom:30px}
+@media(max-width:760px){.phero .wrap{grid-template-columns:1fr}}
+.phero h2{font-size:clamp(34px,5vw,54px)}
+.phero .lead{font-size:20px;color:#d8ccb0}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid #4a3f2e;padding:2px 10px;font-family:"Courier Prime",monospace;font-size:12px;color:#d8ccb0}
+.chip.gold{border-color:var(--gold);color:var(--glow)}
+.pic{background:#0b0a08;border:1px solid #2a241b;display:grid;place-items:center;min-height:260px;position:relative}
+.pic svg{width:70%;max-width:300px;height:auto}
+.pic .lbl{position:absolute;left:12px;bottom:10px;background:#e8ddc4;color:#1d1a15;font-family:"Courier Prime",monospace;font-size:12px;padding:3px 8px}
+.secs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:26px 0}
+@media(max-width:760px){.secs{grid-template-columns:1fr}}
+.sec{background:#14120f;border:1px solid #2a241b;padding:18px 20px}
+.sec h3{font-size:26px;color:var(--glow)}
+.sec p{margin:.4em 0}
+.sec dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:.4em 0}
+.sec dt{color:var(--mut);font-size:15px}.sec dd{margin:0}
+.sec.lit{background:#e8ddc4;color:#1d1a15;border:0}
+.sec.lit h3{color:#5a3a12}
+.sec.wide{grid-column:1/-1}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.todo{border:1px dashed #5a4e3a;padding:14px 16px;color:#cdbf9f;margin:26px 0}
+.verify{font-size:14px;color:var(--mut);margin:0 0 40px}
+#play{position:fixed;inset:0;z-index:60;background:#000;display:none}
+#play.on{display:block}
+#play iframe{width:100%;height:100%;border:0;display:block}
+#play button{position:absolute;right:10px;top:10px;z-index:2;background:rgba(10,9,8,.8);color:var(--paper);border:1px solid var(--gold);min-height:40px;padding:4px 12px;font-family:"Courier Prime",monospace;font-size:12px;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));right:10px}
+</style>
+<section id="predmet" class="view" aria-label="Předmět"><div id="pIn"></div></section>
+<div id="play"><button id="playClose">Zavřít hru ×</button><iframe id="playFrame" title="Hra" allow="autoplay; fullscreen"></iframe></div>
+
+<!-- ============ ČASOVÁ OSA ============ -->
+<style>
+#osa{background:#0d0c0b}
+.tl{position:relative;margin:16px 0 50px;padding-left:28px}
+.tl::before{content:"";position:absolute;left:9px;top:0;bottom:0;width:2px;background:linear-gradient(#3b2a1c,#c9a24a 50%,#efe2c4)}
+.ev{position:relative;padding:8px 0 14px}
+.ev::before{content:"";position:absolute;left:-24px;top:16px;width:10px;height:10px;border-radius:50%;background:#55493a}
+.ev .y{font-family:"Courier Prime",monospace;color:var(--gold);font-size:14px}
+.ev p{margin:0;font-size:18px}
+.ev.obj{background:#17140f;border:1px solid #3a3226;padding:10px 14px;margin:6px 0 12px;display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--paper)}
+.ev.obj::before{background:var(--glow);box-shadow:0 0 10px var(--glow);left:-24px}
+.ev.obj svg{width:64px;height:52px;flex:none}
+.ev.obj b{display:block;font-size:20px}
+.ev.obj span{font-size:15px;color:var(--mut);font-style:italic}
+.tlleg{display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--mut)}
+</style>
+<section id="osa" class="view" aria-label="Časová osa">
+  <div class="wrap uhead">
+    <div class="mono" style="color:var(--gold)">1914 → 1989</div>
+    <h2>Časová osa</h2>
+    <p>Velké dějiny v jedné linii a mezi nimi devět malých příběhů ze šuplíku.</p>
+    <div class="tlleg"><span>● šedá: velké dějiny</span><span style="color:var(--glow)">● zlatá: předmět ze šuplíku</span></div>
+    <div class="tl" id="tl"></div>
+  </div>
+</section>
+
+<!-- ============ MATERIÁLY ============ -->
+<style>
+#materialy{background:#0e0d0b}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;margin:10px 0 50px}
+.mbox{background:#14120f;border:1px solid #2a241b;padding:20px}
+.mbox h3{font-size:28px;color:var(--glow)}
+.ws{background:#efe6d0;color:#1d1a15;padding:22px 24px;font-size:17px}
+.ws h4{font-size:24px;margin:0 0 4px}
+.ws ol{padding-left:22px}
+.ws li{margin:.5em 0}
+.ws .line{border-bottom:1px solid #b9a982;height:26px;margin:2px 0}
+.ws .tbl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:8px 0}
+.ws .tbl span{border:1px dashed #6b5c3f;text-align:center;font-family:"Courier Prime",monospace;font-size:12px;padding:6px 2px}
+.ws .tbl span.cut{color:#a99a7a;text-decoration:line-through}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.fc{perspective:900px;height:160px;background:none;border:0;padding:0;color:inherit;text-align:center}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.fc.flip .in{transform:rotateY(180deg)}
+.fc .f,.fc .b{position:absolute;inset:0;backface-visibility:hidden;display:grid;place-items:center;padding:12px;border:1px solid #4a3f2e}
+.fc .f{background:#1d1913;font-size:23px;font-weight:600}
+.fc .b{background:#e8ddc4;color:#1d1a15;transform:rotateY(180deg);font-size:16px;line-height:1.35}
+.pex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:640px}
+.pc{aspect-ratio:1;border:1px solid #4a3f2e;background:#2a1b10;color:transparent;font-size:15px;line-height:1.15;padding:6px;display:grid;place-items:center;text-align:center}
+.pc svg{width:70%;height:auto;display:none}
+.pc.up,.pc.ok{background:#e8ddc4;color:#1d1a15}
+.pc.up svg,.pc.ok svg{display:block}
+.pc.ok{outline:2px solid var(--gold);cursor:default}
+.pc::before{content:"";}
+#pexMsg{margin-top:10px;font-size:18px;color:var(--glow);min-height:1.6em}
+</style>
+<section id="materialy" class="view" aria-label="Studijní materiály">
+  <div class="wrap uhead">
+    <div class="mono" style="color:var(--gold)">Pro studium a výuku</div>
+    <h2>Studijní materiály</h2>
+    <p>Ke každému předmětu vznikne pracovní list, kartičky s pojmy a pexeso. Tady je ukázka k potravinovým lístkům a celé sbírce.</p>
+    <div class="mgrid">
+      <div class="mbox"><h3>Kartičky s pojmy</h3><p class="small">Klikni na kartičku a otočí se.</p><div class="cards" id="cards"></div></div>
+      <div class="mbox"><h3>Pexeso: předmět a dílo</h3><p class="small">Najdi dvojice: předmět ze šuplíku a literární dílo, které k němu patří.</p><div class="pex" id="pex"></div><div id="pexMsg"></div><button class="btn" id="pexNew">Zamíchat znovu</button></div>
+      <div class="mbox"><h3>Pracovní list: Potravinové lístky (1942)</h3>
+        <div class="ws">
+          <h4>Kolik stojí chleba?</h4><p class="small" style="color:#6b604f">Malé dějiny ze šuplíku · předmět č. 3 · jméno: ______________</p>
+          <ol>
+            <li>Na lístku je 12 ústřižků po 250 g chleba. Řezník už 9 ustřihl. Kolik chleba ještě můžeš koupit?
+              <div class="tbl"><span class="cut">250 g</span><span class="cut">250 g</span><span class="cut">250 g</span><span>250 g</span><span class="cut">250 g</span><span class="cut">250 g</span><span>250 g</span><span class="cut">250 g</span><span class="cut">250 g</span><span class="cut">250 g</span><span>250 g</span><span class="cut">250 g</span></div><div class="line"></div></li>
+            <li>Proč museli lidé v Protektorátu zatemňovat okna? Co hrozilo za porušení?<div class="line"></div><div class="line"></div></li>
+            <li>Vysvětli vlastními slovy pojem <i>černý trh</i>. Proč byl nebezpečný pro prodávajícího i kupujícího?<div class="line"></div><div class="line"></div></li>
+            <li>V povídce Oty Pavla <i>Smrt krásných srnců</i> riskuje tatínek život kvůli jídlu pro syny. Najdi v únikovce chvíli, kdy někdo riskuje kvůli jídlu pro druhého. Kdo to je a proč to dělá?<div class="line"></div><div class="line"></div></li>
+            <li>Malé a velké dějiny: napiš jednu větu o tom, co se v roce 1942 dělo ve velkých dějinách, a jednu o Věřině malém příběhu.<div class="line"></div><div class="line"></div></li>
+          </ol>
+          <p class="small" style="color:#6b604f">Řešení 1: 3 ústřižky, tedy 750 g.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ O PROJEKTU ============ -->
+<style>
+#vize{background:#0d0c0b}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin:16px 0}
+.vbox{background:#14120f;border:1px solid #2a241b;padding:18px 20px}
+.vbox h3{font-size:24px;color:var(--glow)}
+.prog{margin:8px 0 40px}
+.prow{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid #221d16;font-size:16px}
+.bar{height:10px;background:#221d16}
+.bar i{display:block;height:100%;background:var(--gold)}
+.prow .s{font-family:"Courier Prime",monospace;font-size:12px;color:var(--mut);text-align:right}
+@media(max-width:600px){.prow{grid-template-columns:minmax(0,1fr) 5.5em}.prow .bar{grid-column:1/-1;order:3}}
+.foot{border-top:1px solid #2a241b;padding:24px 0 40px;color:var(--mut);font-size:15px}
+</style>
+<section id="vize" class="view" aria-label="O projektu">
+  <div class="wrap uhead">
+    <div class="mono" style="color:var(--gold)">Vize projektu</div>
+    <h2>O čem je Malé dějiny ze šuplíku</h2>
+    <p style="max-width:760px">Velké dějiny najdeš v učebnicích. Malé dějiny jsou schované v šuplících: polní lístek od dědy, potravinové lístky, pohlednice, přepsaný zakázaný text. Web je hra i studijní materiál. Žák prochází Ulicí času, otevírá dveře klíčem od hlídače a za každými najde předmět, jeho příběh, souvislosti a literární dílo k maturitě.</p>
+    <div class="vgrid">
+      <div class="vbox"><h3>Šuplík a klíč</h3><p>Úvodní stránka je zavřený šuplík. Klíčovou dírkou se nahlíží do ulice. Hráč dostane od hlídače vlastní klíč a odemyká jím domy. Předměty z dokončených místností se vracejí do šuplíku a ten se plní. Na konci roku 1989 se šuplík zavře.</p></div>
+      <div class="vbox"><h3>Tři typy místností</h3><p><b>Hry</b>: 3D příběh s postavami a volbami (zákop 1916, rok 1968). <b>Únikovky</b>: hádanky, ze kterých se musíš dostat ven (potravinové lístky, samizdat). <b>Místnosti</b>: klidný prostor s předmětem a texty (Terezín, maska, deska, pohlednice, klíče).</p></div>
+      <div class="vbox"><h3>Pro výuku</h3><p>Ke každému předmětu: malé a velké dějiny, rozbor literárního díla, souvislosti s uměním, pracovní list, kartičky a pexeso. Cílová skupina: střední škola, příprava k maturitě.</p></div>
+      <div class="vbox"><h3>Poctivě o tvorbě</h3><p>Herní scény, 3D postavy a některé obrázky jsou vytvořené pomocí umělé inteligence (Claude, Meshy) a označené. Postavy a příběhy jsou smyšlené, inspirované dobou. Fakta ověřujeme v odborných zdrojích a v expozici Národního muzea. Seznam zdrojů je v samostatném dokumentu.</p></div>
+    </div>
+    <h3 style="font-size:28px;margin-top:22px">Jak jsme daleko</h3>
+    <div class="prog" id="prog"></div>
+  </div>
+  <div class="wrap foot">Malé dějiny ze šuplíku · školní projekt · Gymnázium Jana Keplera · 2026. Texty jsou pracovní verze k ověření.</div>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const A={ulice:'https://claude.ai/artifact/TWgLeJ9u18k97fLDWabTHM',zakop:'https://claude.ai/artifact/9hVn3kvA3Ew3wAKKgz6tzx'};
+/* --- object icons (line art) --- */
+const st='fill="none" stroke="#c9a24a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const IC={
+posta:`<svg viewBox="0 0 120 96"><g ${st}><rect x="10" y="18" width="100" height="62"/><rect x="84" y="24" width="20" height="24"/><path d="M16 40h50M16 52h56M16 64h44"/><path d="M84 60l20 14"/></g></svg>`,
+maska:`<svg viewBox="0 0 120 96"><g ${st}><path d="M30 20q30-14 60 0l4 34q-10 26-34 30-24-4-34-30z"/><circle cx="46" cy="44" r="10"/><circle cx="74" cy="44" r="10"/><rect x="50" y="66" width="20" height="22" rx="4"/><path d="M30 26L16 18M90 26l14-8"/></g></svg>`,
+listky:`<svg viewBox="0 0 120 96"><g ${st}><rect x="12" y="12" width="96" height="72"/><path d="M12 36h96M12 60h96M36 12v72M60 12v72M84 12v72" stroke-dasharray="4 4"/></g><g fill="#c9a24a" font-family="Courier Prime,monospace" font-size="11"><text x="66" y="28">250</text><text x="18" y="76">250</text></g></svg>`,
+terezin:`<svg viewBox="0 0 120 96"><g ${st}><path d="M18 14h70l14 14v56H18z"/><path d="M88 14v14h14"/><path d="M30 70l60-44" stroke-width="5"/><path d="M90 26l6-4-2 7"/></g></svg>`,
+deska:`<svg viewBox="0 0 120 96"><g ${st}><circle cx="60" cy="48" r="38"/><circle cx="60" cy="48" r="28" stroke-width="1.5"/><circle cx="60" cy="48" r="20" stroke-width="1.5"/><circle cx="60" cy="48" r="11"/><circle cx="60" cy="48" r="2"/></g></svg>`,
+pohlednice:`<svg viewBox="0 0 120 96"><g ${st}><rect x="10" y="16" width="100" height="66"/><path d="M14 72l22-26 14 14 20-24 34 36"/><rect x="86" y="22" width="18" height="20"/></g></svg>`,
+foto:`<svg viewBox="0 0 120 96"><g ${st}><rect x="12" y="28" width="96" height="52" rx="6"/><path d="M38 28l8-12h28l8 12"/><circle cx="60" cy="54" r="17"/><circle cx="60" cy="54" r="9"/><rect x="90" y="34" width="10" height="7"/></g></svg>`,
+stroj:`<svg viewBox="0 0 120 96"><g ${st}><path d="M28 18h64v18H28z"/><path d="M14 46h92l6 34H8z"/><path d="M20 58h80M22 68h76" stroke-dasharray="5 5"/><path d="M8 40h104"/></g></svg>`,
+klice:`<svg viewBox="0 0 120 96"><g ${st}><circle cx="36" cy="30" r="16"/><path d="M48 40l44 32M80 63l8-8M88 69l6-6"/><circle cx="30" cy="30" r="5"/><path d="M42 44l-6 42M36 74h8M36 82h6"/></g></svg>`
+};
+/* --- data --- */
+const OBJ=[
+ {id:'posta',n:1,yr:'1916',name:'Lístek polní pošty',dilo:'Na západní frontě klid',au:'Erich Maria Remarque',typ:'Hra',stav:'hotovo',
+  lead:'Dvacetiletý Josef z Čáslavi píše domů z rakousko-uherského zákopu. Co smí napsat a co ne, když každý lístek čte cenzor?',
+  male:'Josef sedí v zákopu s kamarádem Františkem ze školky. Na lístek polní pošty smí napsat jen pár řádků a cenzor škrtne všechno, co by prozradilo, jak to na frontě doopravdy vypadá. Pak začne ostřelování.',
+  velke:'První světová válka (1914–1918) byla první válkou průmyslového věku: zákopy, kulomety, dělostřelectvo a plyn. Vojáci z českých zemí bojovali v rakousko-uherské armádě. Dopisy a lístky z fronty procházely cenzurou.',
+  lit:{druh:'epika',zanr:'román (1929)',vyp:'ich-forma, Paul Bäumer',tema:'ztracená generace, nesmyslnost války, kamarádství',postavy:'Paul Bäumer, Kat (Stanislaus Katczinsky), Kropp, Müller'},
+  game:A.zakop,gameLbl:'Hrát scénu v zákopu'},
+ {id:'maska',n:2,yr:'1938',name:'Plynová maska',dilo:'Bílá nemoc',au:'Karel Čapek',typ:'Místnost',stav:'plán',
+  lead:'Září 1938, pražský byt. Z rádia hlásí mobilizaci a dítě si s maskou hraje jako s hračkou.',
+  male:'Rodina poslouchá rádio. Maska leží na stole, otec ji zkouší dětem a dělá z toho hru, aby se nebály.',
+  velke:'V září 1938 vyhlásilo Československo mobilizaci. Mnichovská dohoda pak donutila stát odstoupit pohraničí nacistickému Německu.',
+  lit:{druh:'drama',zanr:'protiválečné drama (1937)',vyp:'—',tema:'diktatura, válka, odpovědnost jednotlivce',postavy:'doktor Galén, Maršál, baron Krog'}},
+ {id:'listky',n:3,yr:'1942',name:'Potravinové lístky',dilo:'Smrt krásných srnců',au:'Ota Pavel',typ:'Únikovka',stav:'hotovo',
+  lead:'Dvanáctiletá Věra nese na rodinné lístky chleba a mléko sousedce, která jako Židovka skoro nic nekoupí. Pak ji řezník zamkne ve skladu.',
+  male:'Věru poslala maminka k řezníkovi s potravinovými lístky. Nákup je pro paní Löwyovou od vedle. Když do krámu vejde strážník, řezník Věru schová ve skladu a zamkne. Venku se stmívá a blíží se zatemnění.',
+  velke:'V Protektorátu Čechy a Morava se potraviny prodávaly na lístky. Rok 1942 patřil k nejhorším: po atentátu na Reinharda Heydricha přišla heydrichiáda. Židé dostávali méně potravin, mohli nakupovat jen v omezených hodinách a byli deportováni do Terezína a dál do vyhlazovacích táborů.',
+  lit:{druh:'epika',zanr:'soubor povídek (1971)',vyp:'ich-forma, autor vzpomíná na dětství',tema:'otcovská láska, odvaha, válka a pronásledování Židů, příroda a rybaření',postavy:'tatínek Leo, maminka, bratři Hugo a Jiří, strýc Prošek, pes Holan'},
+  litTxt:'V titulní povídce jde tatínek pytlačit srnce, aby synové, kteří mají odjet do koncentračního tábora, měli co jíst. Riskuje za to život. Ota Pavel píše o tátovi s humorem i něhou a z malých příhod skládá obraz doby.',
+  art:'Dobové dvojjazyčné vyhlášky, plakáty o zatemnění a šetření a fotografie front před obchody. V únikovce visí na zdi vyhláška o zatemnění, inspirovaná těmi skutečnými.',
+  game:'unikovka.html',gameLbl:'Hrát únikovku Zamčená ve skladu',local:true},
+ {id:'terezin',n:4,yr:'1942–44',name:'Kresby z Terezína',dilo:'Noc a naděje',au:'Arnošt Lustig',typ:'Místnost',stav:'plán',
+  lead:'Tichá místnost s kresbami dětí z terezínského ghetta. Jen jména, věk a světlo.',
+  male:'Místnost bez hry. Originální kresby dětí z Terezína, u každé jméno a věk autora. Kresby použijeme jen se svolením muzea, které je opatruje.',
+  velke:'Terezín sloužil jako ghetto a sběrný tábor. Děti tam potají kreslily a učily se. Většina z nich válku nepřežila.',
+  lit:{druh:'epika',zanr:'soubor povídek',vyp:'er-forma',tema:'holocaust, důstojnost a naděje v nelidských podmínkách',postavy:'vězni ghetta'}},
+ {id:'deska',n:5,yr:'1945',name:'Swingová deska',dilo:'Zbabělci',au:'Josef Škvorecký',typ:'Místnost',stav:'plán',
+  lead:'Zakouřený sklep, gramofon a kapela. Venku končí válka.',
+  male:'Kluci z kapely poslouchají swing, který Němci nesnášeli. Na desce je jazz a za oknem květen 1945.',
+  velke:'Konec druhé světové války, Pražské povstání a osvobození v květnu 1945.',
+  lit:{druh:'epika',zanr:'román',vyp:'ich-forma, Danny Smiřický',tema:'mládí, jazz, ironický pohled na hrdinství',postavy:'Danny Smiřický, Irena, kapela'},
+  extra:'V pracovním listu bude malá únikovka: hledání stop a vyvozování z detailů.'},
+ {id:'pohlednice',n:6,yr:'50. léta',name:'Pohlednice',dilo:'Žert',au:'Milan Kundera',typ:'Místnost s rozhovorem',stav:'plán',
+  lead:'Jedna věta na pohlednici a výslech. Propagandistické plakáty na ulici.',
+  male:'Student pošle pohlednici s vtipem o optimismu. Za pár dní sedí před komisí a musí vysvětlovat, co tím myslel.',
+  velke:'Po únoru 1948 převzali moc komunisté. Padesátá léta jsou dobou politických procesů a strachu.',
+  lit:{druh:'epika',zanr:'román',vyp:'ich-forma, střídání vypravěčů',tema:'pomsta, deziluze, moc a osobní svoboda',postavy:'Ludvík Jahn, Helena, Lucie, Jaroslav, Kostka'}},
+ {id:'foto',n:7,yr:'1968',name:'Fotoaparát',dilo:'Nesnesitelná lehkost bytí (návrh)',au:'Milan Kundera',typ:'Hra',stav:'plán',
+  lead:'Srpen 1968, tanky v ulicích. Co vyfotíš a co schováš?',
+  male:'Hráč s fotoaparátem prochází ulicí plnou tanků a rozhoduje, které snímky pořídí a jak je ukryje.',
+  velke:'V noci na 21. srpna 1968 obsadila Československo vojska Varšavské smlouvy a skončilo pražské jaro.',
+  lit:{druh:'epika',zanr:'román',vyp:'er-forma s komentářem vypravěče',tema:'láska, svoboda, lehkost a tíha',postavy:'Tomáš, Tereza, Sabina, Franz'}},
+ {id:'stroj',n:8,yr:'1977',name:'Psací stroj',dilo:'Audience',au:'Václav Havel',typ:'Únikovka',stav:'rozpracováno',
+  lead:'Byt, psací stroj, kopírák. Přepisuješ zakázaný text a pak zazvoní zvonek.',
+  male:'Jedna místnost a tlak času. Opisování samizdatu přes kopírák, schovávání listů a návštěva, kterou nikdo nečeká.',
+  velke:'V době normalizace koloval samizdat, ručně opisované zakázané texty. V roce 1977 vznikla Charta 77.',
+  lit:{druh:'drama',zanr:'aktovka',vyp:'—',tema:'absurdita normalizace, kompromis a svědomí',postavy:'Vaněk, Sládek'}},
+ {id:'klice',n:9,yr:'1989',name:'Klíče',dilo:'Báječná léta pod psa (návrh)',au:'Michal Viewegh',typ:'Místnost a finále',stav:'plán',
+  lead:'Náměstí plné lidí cinká klíči. Poslední předmět se vrací do šuplíku.',
+  male:'Finále ulice. Hráč zacinká klíčem, který nosil celou hru, hlídač zhasne lucernu a šuplík se zavře.',
+  velke:'17. listopadu 1989 začala sametová revoluce a konec vlády komunistické strany.',
+  lit:{druh:'epika',zanr:'román',vyp:'ich-forma, Kvido',tema:'rodina v normalizaci, humor a ironie',postavy:'Kvido, jeho rodiče a dědové'}}
+];
+const STAV={hotovo:['otevřeno','var(--glow)'],rozpracováno:['rozpracováno','#8a6a3a'],plán:['připravujeme','#3a3a40']};
+let seen={};try{seen=JSON.parse(localStorage.getItem('mdzs-seen')||'{}')}catch(e){}
+function markSeen(id){seen[id]=1;try{localStorage.setItem('mdzs-seen',JSON.stringify(seen))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* --- street --- */
+const tones=['#121620','#141822','#171a22','#1b1c22','#22211f','#2a2a2a','#33343a','#3c3f47','#4a4e57'];
+$('#streetIn').innerHTML=OBJ.map((o,i)=>{const [lab,col]=STAV[o.stav];const f=tones[i];const lit=o.stav==='hotovo';
+  const roof=i%3===0?`<polygon points="20,70 100,20 180,70" fill="${f}"/>`:i%3===1?`<rect x="30" y="40" width="140" height="30" fill="${f}"/>`:`<polygon points="20,70 60,36 140,36 180,70" fill="${f}"/>`;
+  const wins=[[45,95],[125,95],[45,160],[125,160]].map(([x,y],k)=>`<rect x="${x}" y="${y}" width="30" height="40" fill="${(i+k)%3?'#d9a54a':'#262a33'}" opacity="${.35+i*.07}"/>`).join('');
+  return `<div class="house"><svg viewBox="0 0 200 300" aria-hidden="true">${roof}<rect x="20" y="70" width="160" height="230" fill="${f}"/>${wins}
+  <rect class="door" x="78" y="210" width="44" height="90" fill="#33231a"/><path d="M96 246 L104 246 L103 236 A6 6 0 1 0 97 236 Z" fill="${col}"/>${lit?`<circle cx="100" cy="240" r="16" fill="#f2c066" opacity=".25"/>`:''}
+  <rect x="140" y="200" width="4" height="100" fill="#363b45"/><circle cx="142" cy="197" r="6" fill="${i<2?'#9fb4d8':'#f6d27a'}" opacity=".9"/></svg>
+  <div class="yr">${o.yr}</div><div class="nm">${esc(o.name)}</div><div class="st">${lab}</div><a href="#predmet-${o.id}" aria-label="${esc(o.name)}, ${o.yr}"></a></div>`}).join('');
+
+/* --- drawer --- */
+function renderSlots(){$('#slots').innerHTML=OBJ.map(o=>`<a class="slot ${o.stav==='plán'?'locked':''}" href="#predmet-${o.id}">${seen[o.id]?'<span class="seen">✓ prohlédnuto</span>':''}<span class="tag">č. ${String(o.n).padStart(4,'0')}</span>${IC[o.id]}<span class="nm">${esc(o.name)}</span><span class="au">${o.yr} · ${esc(o.au)}</span></a>`).join('')}
+
+/* --- object page --- */
+function renderObj(id){const o=OBJ.find(x=>x.id===id);if(!o)return false;markSeen(id);const [lab]=STAV[o.stav];const L=o.lit;
+  $('#pIn').innerHTML=`<div class="phero"><div class="wrap"><div>
+    <div class="mono" style="color:var(--gold)">Předmět č. ${o.n} · ${o.yr}</div><h2>${esc(o.name)}</h2><p class="lead">${esc(o.lead)}</p>
+    <div class="chips"><span class="chip gold">${esc(o.typ)}</span><span class="chip">${lab}</span><span class="chip">${esc(o.au)}: ${esc(o.dilo)}</span></div>
+    <div class="acts">${o.game?`<button class="btn solid" id="bPlay">${esc(o.gameLbl)}</button>`:''}${o.id==='listky'?'<a class="btn" href="#materialy">Pracovní list a kartičky</a>':''}<a class="btn" href="#suplik">Zpět do šuplíku</a></div>
+  </div><div class="pic">${IC[o.id]}<span class="lbl">Inv. č. ${String(o.n).padStart(4,'0')}</span></div></div></div>
+  <div class="wrap"><div class="secs">
+    <div class="sec"><h3>Malé dějiny</h3><p>${esc(o.male)}</p></div>
+    <div class="sec"><h3>Velké dějiny</h3><p>${esc(o.velke)}</p></div>
+    <div class="sec lit wide"><h3>Literatura: ${esc(o.au)} – ${esc(o.dilo)}</h3>${o.litTxt?`<p>${esc(o.litTxt)}</p>`:''}
+      <dl><dt>Literární druh</dt><dd>${esc(L.druh)}</dd><dt>Žánr</dt><dd>${esc(L.zanr)}</dd><dt>Vypravěč</dt><dd>${esc(L.vyp)}</dd><dt>Téma</dt><dd>${esc(L.tema)}</dd><dt>Postavy</dt><dd>${esc(L.postavy)}</dd></dl></div>
+    ${o.art?`<div class="sec wide"><h3>Umění a dobové prameny</h3><p>${esc(o.art)}</p></div>`:''}
+  </div>
+  ${o.stav!=='hotovo'?`<div class="todo"><b>Ve výrobě.</b> Tahle místnost je zatím v plánu. ${o.extra?esc(o.extra):''} Texty jsou první náčrt.</div>`:''}
+  <p class="verify">Pracovní verze textu. Fakta a rozbor díla ověřujeme ve zdrojích.</p></div>`;
+  const b=$('#bPlay');if(b)b.onclick=()=>{if(o.local){$('#playFrame').src=o.game;$('#play').classList.add('on')}else window.open(o.game,'_blank','noopener')||(location.href=o.game)};
+  return true}
+$('#playClose').onclick=()=>{$('#play').classList.remove('on');$('#playFrame').src='about:blank'};
+
+/* --- timeline --- */
+const EV=[['1914','Atentát v Sarajevu a začátek první světové války.'],['obj','posta'],['1918','Konec války, 28. října vzniká Československo.'],['1938','Mnichovská dohoda, ČSR přichází o pohraničí.'],['obj','maska'],['1939','15. března okupace, vzniká Protektorát Čechy a Morava. Začíná druhá světová válka.'],['1942','Atentát na Heydricha a heydrichiáda.'],['obj','listky'],['obj','terezin'],['1945','Pražské povstání a konec války v Evropě.'],['obj','deska'],['1948','Únorový převrat, moc přebírají komunisté.'],['obj','pohlednice'],['1968','Pražské jaro a 21. srpna invaze vojsk Varšavské smlouvy.'],['obj','foto'],['1969','Upálení Jana Palacha, začíná normalizace.'],['1977','Charta 77.'],['obj','stroj'],['1989','17. listopadu začíná sametová revoluce.'],['obj','klice']];
+$('#tl').innerHTML=EV.map(([y,t])=>{if(y==='obj'){const o=OBJ.find(x=>x.id===t);return `<a class="ev obj" href="#predmet-${o.id}">${IC[o.id]}<div><div class="y">${o.yr} · předmět č. ${o.n}</div><b>${esc(o.name)}</b><span>${esc(o.au)}: ${esc(o.dilo)}</span></div></a>`}return `<div class="ev"><div class="y">${y}</div><p>${esc(t)}</p></div>`}).join('');
+
+/* --- flashcards --- */
+const FC=[['Potravinový lístek','Doklad, na který šlo koupit jen přidělené množství potravin. Za války platil pro všechny.'],['Ústřižek','Část lístku na jedno přesné množství, třeba 250 g chleba. Prodavač ho po nákupu ustřihl.'],['Protektorát','Protektorát Čechy a Morava (1939–1945), území okupované nacistickým Německem.'],['Zatemnění','Povinnost zakrýt okna a zhasnout světla, aby město nebylo vidět z letadel.'],['Černý trh','Nelegální prodej zboží mimo lístky, za vysoké ceny. Hrozily tvrdé tresty.'],['Heydrichiáda','Teror po atentátu na Reinharda Heydricha v roce 1942, včetně vyhlazení Lidic a Ležáků.'],['Terezín','Ghetto a sběrný tábor, odkud vedly transporty do vyhlazovacích táborů.'],['Ota Pavel','Spisovatel a sportovní novinář. Smrt krásných srnců (1971) je o jeho tátovi a dětství za války.']];
+$('#cards').innerHTML=FC.map(([a,b])=>`<button class="fc"><div class="in"><div class="f">${esc(a)}</div><div class="b">${esc(b)}</div></div></button>`).join('');
+$('#cards').addEventListener('click',e=>{const c=e.target.closest('.fc');if(c)c.classList.toggle('flip')});
+
+/* --- pexeso --- */
+const PAIRS=[['posta','Remarque: Na západní frontě klid'],['maska','Čapek: Bílá nemoc'],['listky','Ota Pavel: Smrt krásných srnců'],['deska','Škvorecký: Zbabělci'],['pohlednice','Kundera: Žert'],['stroj','Havel: Audience']];
+let pexState={open:[],done:0,lock:false,moves:0};
+function newPex(){const cards=[];PAIRS.forEach(([id,t])=>{cards.push({k:id,h:IC[id],l:OBJ.find(o=>o.id===id).name});cards.push({k:id,h:'',l:t})});cards.sort(()=>Math.random()-.5);
+  pexState={open:[],done:0,lock:false,moves:0};$('#pexMsg').textContent='';
+  $('#pex').innerHTML=cards.map((c,i)=>`<button class="pc" data-k="${c.k}" aria-label="Karta ${i+1}">${c.h}${c.h?'':`<span>${esc(c.l)}</span>`}</button>`).join('')}
+$('#pex').addEventListener('click',e=>{const c=e.target.closest('.pc');if(!c||pexState.lock||c.classList.contains('up')||c.classList.contains('ok'))return;c.classList.add('up');pexState.open.push(c);
+  if(pexState.open.length===2){pexState.moves++;const [a,b]=pexState.open;if(a.dataset.k===b.dataset.k){a.classList.add('ok');b.classList.add('ok');pexState.open=[];pexState.done++;if(pexState.done===PAIRS.length)$('#pexMsg').textContent=`Hotovo za ${pexState.moves} tahů.`}
+    else{pexState.lock=true;setTimeout(()=>{a.classList.remove('up');b.classList.remove('up');pexState.open=[];pexState.lock=false},900)}}});
+$('#pexNew').onclick=newPex;newPex();
+
+/* --- progress --- */
+const PR=[['Úvod se šuplíkem',70],['3D Ulice času (1914, 1942)',45],['Hra: zákop 1916',90],['Únikovka: potravinové lístky',75],['Únikovka: samizdat',25],['Místnosti 2, 4, 5, 6, 9',5],['Hra: 1968',0],['Studijní stránky',30],['Materiály: kartičky, pexeso, listy',25],['Zdroje a ověření faktů',10]];
+$('#prog').innerHTML=PR.map(([n,v])=>`<div class="prow"><span>${esc(n)}</span><div class="bar"><i style="width:${v}%"></i></div><span class="s">${v} %</span></div>`).join('');
+
+/* --- intro animation --- */
+let opened=false;
+function unlock(fast){if(opened)return go('ulice');opened=true;const k=$('#key');
+  if(fast){go('ulice');return}
+  k.style.opacity=1;k.style.transform='translateX(0)';
+  setTimeout(()=>{k.style.transform='translateX(0) scaleY(.15)'},950);
+  setTimeout(()=>{k.style.opacity=0;$('#door').style.transform='scaleX(0)'},1500);
+  setTimeout(()=>{$('#uvodTxt').style.opacity=0;$('#front').style.transform='scale(60)';$('#behind').style.transform='scale(1)';$('#behind').style.filter='brightness(1)'},2300);
+  setTimeout(()=>go('ulice'),5000)}
+$('#btnUnlock').onclick=()=>unlock(false);
+$('#uvodSkip').onclick=()=>{opened=true;go('ulice')};
+
+/* --- router --- */
+function go(h){if(location.hash!=='#'+h)location.hash=h;else route()}
+function resetIntro(){opened=false;$('#front').style.transition='none';$('#behind').style.transition='none';$('#front').style.transform='';$('#behind').style.transform='';$('#behind').style.filter='';$('#uvodTxt').style.opacity=1;$('#door').style.transform='';const k=$('#key');k.style.transition='none';k.style.opacity=0;k.style.transform='';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{$('#front').style.transition='';$('#behind').style.transition='';k.style.transition=''}))}
+function route(){let h=location.hash.slice(1)||'uvod';let v=h;
+  if(h.startsWith('predmet-')){if(!renderObj(h.slice(8)))v='suplik';else v='predmet'}
+  if(!document.getElementById(v))v='uvod';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===v));
+  $('#nav').classList.toggle('on',v!=='uvod');
+  document.querySelectorAll('#nav .links a').forEach(a=>a.classList.toggle('cur',a.getAttribute('href')==='#'+v||(v==='predmet'&&a.getAttribute('href')==='#suplik')));
+  if(v==='suplik')renderSlots();if(v==='uvod')resetIntro();
+  window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>

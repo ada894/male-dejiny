@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zamčená ve skladu · 1942</title>
+<meta name="claude:search" content="Únikovka ve 3D z pohledu první osoby: dvanáctiletá Věra je v roce 1942 zamčená ve skladu pražského krámu a musí se dostat ven. Hráč rozsvěcí lampu, čte potravinové lístky, otevírá zámek a váží na decimálce. Tmavá scéna s petrolejkou, součást školního webu o malých a velkých dějinách 20. století.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Courier+Prime&family=Caveat:wght@500&display=swap&subset=latin-ext" rel="stylesheet">
+<style>
+:root{--ink:#0c0b0a;--paper:#ece2cc;--gold:#c9a24a;--mut:#a3978a;--red:#a8382a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#060608;color:var(--paper);font-family:"Cormorant Garamond",Georgia,serif}
+canvas{display:block;touch-action:none}
+button{font:inherit;cursor:pointer}
+.mono{font-family:"Courier Prime",monospace;font-size:12px;letter-spacing:.08em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#intro{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:20px;background:radial-gradient(ellipse at 50% 35%,#1d1912 0%,#07070a 70%);transition:opacity 1.2s}
+#intro.off{opacity:0;pointer-events:none}
+.dos{max-width:600px;width:100%;background:#e6dbc2;color:#1d1a15;padding:28px 30px 24px;box-shadow:0 30px 80px #000;transform:rotate(-.6deg);position:relative}
+.dos .stamp{position:absolute;right:22px;top:18px;border:2px solid var(--red);color:var(--red);padding:2px 10px;transform:rotate(8deg);font-family:"Courier Prime",monospace;font-size:13px}
+.dos h1{font-size:clamp(30px,5vw,44px);line-height:1.05;margin:.2em 0 .1em;font-weight:600}
+.dos h2{font-style:italic;font-weight:400;font-size:19px;margin:0 0 1em;color:#5a4f40}
+.dos p{font-size:18px;line-height:1.5;margin:0 0 .8em}
+.dos .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:1.2em}
+.go{background:#1d1a15;color:#ece2cc;border:0;padding:.6em 1.6em;font-size:19px;min-height:44px}
+.go:hover{background:#3a3226}
+.dos small{color:#6b604f;font-size:14px}
+</style>
+<div id="intro">
+  <div class="dos">
+    <div class="stamp">ŘÍJEN 1942</div>
+    <div class="mono" style="color:#6b604f">Únikovka · Potravinové lístky</div>
+    <h1>Zamčená ve skladu</h1>
+    <h2>Praha, Protektorát Čechy a Morava</h2>
+    <p>Jsi <b>Věra</b>, je ti dvanáct. Maminka tě poslala k řezníkovi s našimi potravinovými lístky. Chleba a mléko nejsou pro vás. Jsou pro <b>paní Löwyovou</b> od vedle, která jako Židovka smí nakupovat jen pár hodin denně, když už v krámech skoro nic nezbývá.</p>
+    <p>V krámě jsi uviděla, jak řezník schovává maso bokem. Pak zazvonil zvonek a vešel strážník. Řezník tě strčil do skladu a otočil klíčem.</p>
+    <p>Venku se stmívá. Dostaň se ven a dones nákup.</p>
+    <div class="row"><button class="go" id="btnGo">Vstoupit do skladu</button><small>Tahem prstu nebo myši se rozhlížíš, klepnutím zkoumáš. Na počítači můžeš chodit klávesami W A S D.</small></div>
+  </div>
+</div>
+
+<style>
+#hud{position:fixed;left:16px;top:12px;z-index:5;pointer-events:none;text-shadow:0 1px 6px #000}
+#hud .t{color:var(--gold)}
+#goal{font-size:19px;font-style:italic;margin-top:2px;max-width:min(520px,70vw)}
+#tip{position:fixed;z-index:6;pointer-events:none;font-family:"Courier Prime",monospace;font-size:13px;background:rgba(8,7,6,.75);border:1px solid rgba(201,162,74,.5);padding:3px 8px;opacity:0;transition:opacity .15s;white-space:nowrap}
+#sub{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);width:min(760px,90vw);text-align:center;z-index:7;pointer-events:none;opacity:0;transition:opacity .5s;text-shadow:0 2px 10px #000,0 0 3px #000}
+#sub b{display:block;font-family:"Courier Prime",monospace;font-weight:400;font-size:12px;color:var(--gold);margin-bottom:2px}
+#sub span{font-size:clamp(19px,2.3vw,24px);line-height:1.35}
+#sub.on{opacity:1}
+#inv{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;display:flex;gap:8px;flex-wrap:wrap;justify-content:center;max-width:94vw}
+#inv button{display:flex;align-items:center;gap:6px;background:rgba(14,12,10,.82);color:var(--paper);border:1px solid rgba(201,162,74,.45);padding:6px 11px;min-height:44px;font-size:16px}
+#inv button:hover{border-color:var(--gold)}
+#inv button.new{animation:pulse 1.4s 3}
+@keyframes pulse{50%{background:rgba(201,162,74,.35)}}
+#vol{position:fixed;right:12px;top:10px;z-index:8;background:rgba(14,12,10,.7);color:var(--paper);border:1px solid rgba(201,162,74,.45);padding:6px 10px;min-height:40px}
+</style>
+<div id="hud"><div class="t mono">Věra · sklad za krámem · 1942</div><div id="goal"></div></div>
+<div id="tip"></div>
+<div id="sub"><b></b><span></span></div>
+<div id="inv"></div>
+<button id="vol" class="mono" aria-label="Zvuk">Zvuk: zap</button>
+
+<style>
+#modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:16px;background:rgba(3,3,4,.72)}
+#modal.on{display:grid}
+.sheet{width:min(640px,100%);max-height:92vh;overflow:auto;background:#e8ddc4;color:#1d1a15;padding:22px 24px 18px;box-shadow:0 20px 70px #000;position:relative}
+.sheet h3{margin:0 0 .3em;font-size:28px;line-height:1.1;font-weight:600}
+.sheet p{font-size:18px;line-height:1.45;margin:.4em 0}
+.sheet .x{position:absolute;right:8px;top:6px;background:none;border:0;font-size:28px;color:#1d1a15;width:44px;height:44px}
+.sheet .note{font-family:"Caveat",cursive;font-size:24px;line-height:1.25;color:#2a2a4a}
+.sheet .src{font-size:14px;color:#6b604f;margin-top:.8em}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btns button{background:#1d1a15;color:#ece2cc;border:0;padding:.5em 1.1em;min-height:44px;font-size:17px}
+.btns button.alt{background:transparent;color:#1d1a15;border:1px solid #1d1a15}
+.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0;background:#d9c9a3;padding:8px;border:1px solid #9b8a66}
+.cp{aspect-ratio:1.25;border:1px dashed #6b5c3f;display:grid;place-items:center;text-align:center;font-family:"Courier Prime",monospace;font-size:12px;line-height:1.2;position:relative;background:#efe3c5;color:#3c3324}
+.cp i{position:absolute;right:4px;top:2px;font-style:normal;font-size:15px;color:#7a1d14}
+.cp.cut{background:transparent;border-style:dotted;color:transparent}
+.cp.cut::after{content:"ustřiženo";color:#8b7b5a;font-size:11px}
+.lock{display:flex;gap:14px;justify-content:center;margin:14px 0}
+.wh{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wh button{width:52px;height:44px;background:#2a251d;color:#ece2cc;border:0;font-size:20px}
+.wh output{width:52px;height:60px;display:grid;place-items:center;background:#55493a;color:#f3e7c8;font-family:"Courier Prime",monospace;font-size:34px;border:2px solid #2a251d}
+.wts{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:10px 0}
+.wts button{min-width:64px;min-height:48px;border:2px solid #2a251d;background:#cfc2a5;color:#1d1a15;font-family:"Courier Prime",monospace;font-size:15px;border-radius:6px 6px 2px 2px}
+.wts button.on{background:#2a251d;color:#ece2cc}
+#scaleSvg{width:100%;max-width:420px;display:block;margin:0 auto}
+.paper{background:#f1e8d2;border:1px solid #b7a67f;padding:16px 18px;font-family:"Courier Prime",monospace;font-size:14px;line-height:1.5;color:#2a241a}
+.paper h4{font-size:19px;text-align:center;margin:0 0 6px;letter-spacing:.1em}
+</style>
+<style>
+@media (max-width:700px),(max-height:520px){
+#intro{place-items:start center;overflow-y:auto;padding:12px}
+.dos{padding:18px 16px 16px;transform:none;margin:8px 0 24px}
+.dos .stamp{position:static;display:inline-block;transform:rotate(-3deg);margin-bottom:6px;font-size:12px}
+.dos h1{font-size:30px}.dos h2{font-size:17px}.dos p{font-size:16px;line-height:1.45}
+.dos small{font-size:13px}
+#hud{left:10px;top:8px;max-width:calc(100vw - 100px)}
+#hud .t{font-size:10px}
+#goal{font-size:15px;line-height:1.25;max-width:none}
+#vol{top:6px;right:6px;font-size:10px;padding:4px 8px;min-height:34px}
+#inv{left:0;right:0;transform:none;bottom:0;max-width:none;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding:8px 8px calc(8px + env(safe-area-inset-bottom));gap:6px;background:linear-gradient(transparent,rgba(0,0,0,.75) 35%);scrollbar-width:none}
+#inv::-webkit-scrollbar{display:none}
+#inv button{flex:none;font-size:14px;padding:4px 10px;min-height:40px;white-space:nowrap}
+#sub{bottom:calc(64px + env(safe-area-inset-bottom));width:94vw}
+#sub b{font-size:10px}#sub span{font-size:17px;line-height:1.3}
+#tip{display:none}
+.sheet{padding:16px 14px 14px}.sheet h3{font-size:23px;padding-right:36px}.sheet p{font-size:16px}
+.sheet .note{font-size:21px}
+.card{gap:4px;padding:5px}.cp{font-size:10px}.cp.cut::after{font-size:9px}.cp i{font-size:13px}
+.wh output{width:46px;height:54px;font-size:30px}.wh button{width:46px}
+.wts button{min-width:56px;font-size:13px}
+#end{padding:16px 12px 32px}
+}
+body.modal-on #sub{opacity:0!important}
+</style>
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<style>
+#end{position:fixed;inset:0;z-index:25;display:none;overflow:auto;background:#07070a;padding:24px 16px 40px}
+#end.on{display:block}
+#endIn{max-width:860px;margin:0 auto}
+#endTxt p{font-size:clamp(20px,2.4vw,25px);line-height:1.5;opacity:0;transform:translateY(6px);transition:opacity 1.2s,transform 1.2s;margin:.5em 0}
+#endTxt p.on{opacity:1;transform:none}
+#endTxt p.who{font-family:"Courier Prime",monospace;font-size:13px;color:var(--gold);margin-bottom:-.3em}
+#endInfo{display:none;margin-top:32px}
+#endInfo.on{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px}
+.box{background:#14120f;border:1px solid #3a3226;padding:16px 18px}
+.box h4{margin:0 0 .3em;font-size:22px;color:var(--gold);font-weight:600}
+.box p{margin:.3em 0;font-size:17px;line-height:1.5}
+.lit{background:#e8ddc4;color:#1d1a15;border:0}
+.lit h4{color:#5a3a12}
+.endbtn{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.endbtn button,.endbtn a{background:transparent;color:var(--paper);border:1px solid var(--gold);padding:.55em 1.3em;min-height:44px;font-size:18px;text-decoration:none;display:inline-flex;align-items:center}
+.foot{margin-top:26px;font-size:14px;color:var(--mut)}
+</style>
+<div id="end"><div id="endIn"><div id="endTxt"></div>
+<div id="endInfo">
+  <div class="grid">
+    <div class="box"><h4>Malé dějiny</h4><p id="smallH"></p></div>
+    <div class="box"><h4>Velké dějiny</h4><p>V Protektorátu se potraviny prodávaly na lístky. Na každý ústřižek šlo koupit jen přesně dané množství a prodavač ho po nákupu ustřihl. Pro Židy platila další omezení: méně druhů potravin, nakupování jen v několika odpoledních hodinách a zákazy vstupu do mnoha obchodů. Pomoc Židům byla nebezpečná, ale mnoho lidí pomáhalo potají.</p></div>
+    <div class="box lit"><h4>Ota Pavel: Smrt krásných srnců</h4><p>V titulní povídce tatínek riskuje život, aby synové, kteří mají odjet do koncentračního tábora, měli co jíst. Jde pytlačit srnce, i když za to hrozí smrt.</p><p>Spojuje to stejné téma jako tvůj večer ve skladu: <b>jídlo jako projev lásky a odvahy</b> v době, kdy obyčejná věc jako kus masa může stát svobodu.</p></div>
+    <div class="box"><h4>K zamyšlení</h4><p>Řezník tě zamkl, aby tě strážník neviděl. Byl to zbabělec, nebo tě chránil? Co bys udělala na Věřině místě ty?</p></div>
+  </div>
+  <div class="endbtn"><button id="again">Hrát znovu</button></div>
+  <p class="foot">Postavy a příběh jsou smyšlené, inspirované dobovými reáliemi. 3D scéna je vytvořená pomocí kódu a umělé inteligence. Fakta k velkým dějinám jsou zjednodušená, ověř si je ve zdrojích webu.</p>
+</div></div></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+{
+const $=s=>document.querySelector(s);
+const S={matches:false,roleta:false,lamp:false,lampTries:0,crate:false,weights:false,drawer:false,key:false,bread:false,meat:null,cardSeen:false,started:false,ended:false};
+const isTouch=matchMedia('(pointer:coarse)').matches;
+
+/* ---------- renderer ---------- */
+const R=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+R.setPixelRatio(Math.min(devicePixelRatio,isTouch?1.5:1.75));
+R.setSize(innerWidth,innerHeight);
+R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.15;
+R.outputColorSpace=THREE.SRGBColorSpace;
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.prepend(R.domElement);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x050506);
+scene.fog=new THREE.FogExp2(0x07070a,.06);
+const cam=new THREE.PerspectiveCamera(70,innerWidth/innerHeight,.05,40);
+const P={x:0,z:.55,y:1.32,yaw:0,pitch:-.05};
+
+/* ---------- textures ---------- */
+function cv(w,h,f){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');f(g,w,h);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+function noise(g,w,h,n,a,col){for(let i=0;i<n;i++){g.fillStyle=col||`rgba(${Math.random()<.5?0:255},${Math.random()<.5?0:255},${Math.random()<.5?0:255},${a})`;g.fillRect(Math.random()*w,Math.random()*h,rnd(1,3),rnd(1,3))}}
+const plaster=cv(1024,512,(g,w,h)=>{g.fillStyle='#5f574b';g.fillRect(0,0,w,h);
+  for(let i=0;i<90;i++){const x=rnd(0,w),y=rnd(0,h),r=rnd(20,120);const gr=g.createRadialGradient(x,y,0,x,y,r);const d=Math.random()<.6;gr.addColorStop(0,d?'rgba(30,25,18,.22)':'rgba(140,128,108,.18)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+  const gr=g.createLinearGradient(0,h*.55,0,h);gr.addColorStop(0,'rgba(20,18,12,0)');gr.addColorStop(1,'rgba(30,26,16,.55)');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  g.strokeStyle='rgba(25,20,15,.5)';g.lineWidth=1;for(let i=0;i<10;i++){let x=rnd(0,w),y=rnd(0,h*.6);g.beginPath();g.moveTo(x,y);for(let k=0;k<8;k++){x+=rnd(-14,14);y+=rnd(4,16);g.lineTo(x,y)}g.stroke()}
+  noise(g,w,h,26000,.05)});
+plaster.wrapS=plaster.wrapT=THREE.RepeatWrapping;
+function woodTex(w,h,base,horiz,gap){return cv(w,h,(g)=>{g.fillStyle=base;g.fillRect(0,0,w,h);const n=Math.round((horiz?h:w)/gap);
+  for(let i=0;i<n;i++){const p=i*gap;g.fillStyle=`rgba(${rnd(0,40)|0},${rnd(0,25)|0},0,${rnd(.05,.3)})`;horiz?g.fillRect(0,p,w,gap):g.fillRect(p,0,gap,h);
+    g.strokeStyle='rgba(10,6,3,.65)';g.lineWidth=2;g.beginPath();horiz?(g.moveTo(0,p),g.lineTo(w,p)):(g.moveTo(p,0),g.lineTo(p,h));g.stroke();
+    g.strokeStyle='rgba(20,12,6,.25)';g.lineWidth=1;for(let k=0;k<14;k++){const o=p+rnd(2,gap-2);g.beginPath();if(horiz){g.moveTo(0,o);for(let x=0;x<=w;x+=40)g.lineTo(x,o+Math.sin(x*.01+k)*2)}else{g.moveTo(o,0);for(let y=0;y<=h;y+=40)g.lineTo(o+Math.sin(y*.01+k)*2,y)}g.stroke()}
+    for(let k=0;k<2;k++){const x=horiz?rnd(0,w):p+rnd(6,gap-6),y=horiz?p+rnd(6,gap-6):rnd(0,h);g.fillStyle='rgba(15,10,5,.6)';g.beginPath();g.ellipse(x,y,rnd(3,7),rnd(2,4),0,0,7);g.fill()}}
+  noise(g,w,h,9000,.06)})}
+const floorT=woodTex(1024,1024,'#3d2c1d',true,64);floorT.wrapS=floorT.wrapT=THREE.RepeatWrapping;floorT.repeat.set(2.5,2.5);
+const boardT=woodTex(512,512,'#4a3523',false,64);boardT.wrapS=boardT.wrapT=THREE.RepeatWrapping;
+const crateT=woodTex(512,512,'#6a5134',true,85);
+const doorT=woodTex(512,1024,'#3b2a1c',false,85);
+const M=(o)=>new THREE.MeshStandardMaterial(Object.assign({roughness:.85,metalness:0},o));
+const mPlaster=M({map:plaster,roughness:.95});
+const mWood=M({map:boardT});
+const mDark=M({color:0x1c1611});
+const mIron=M({color:0x2b2a28,metalness:.6,roughness:.55});
+const mBrass=M({color:0xa07a38,metalness:.85,roughness:.35});
+
+/* ---------- room ---------- */
+const W=5,D=4,H=2.8;
+const room=new THREE.Group();scene.add(room);
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.set(...pos);if(rot)m.rotation.set(...rot);m.receiveShadow=true;room.add(m);return m}
+const fl=plane(W,D,M({map:floorT,roughness:.9}),[0,0,0],[-Math.PI/2,0,0]);
+plane(W,D,M({color:0x1a1410}),[0,H,0],[Math.PI/2,0,0]);
+const pw=(w)=>{const t=plaster.clone();t.needsUpdate=true;t.repeat.set(w/2.5,1);return M({map:t,roughness:.95})};
+plane(W,H,pw(W),[0,H/2,-D/2]);plane(W,H,pw(W),[0,H/2,D/2],[0,Math.PI,0]);
+plane(D,H,pw(D),[-W/2,H/2,0],[0,Math.PI/2,0]);plane(D,H,pw(D),[W/2,H/2,0],[0,-Math.PI/2,0]);
+function box(w,h,d,mat,pos,parent=room,cast=true){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(...pos);m.castShadow=cast;m.receiveShadow=true;parent.add(m);return m}
+for(let i=-2;i<=2;i++)box(.14,.16,D,mWood,[i*1.1,H-.08,0]);
+/* skirting */
+box(W,.12,.03,mDark,[0,.06,-D/2+.015]);box(W,.12,.03,mDark,[0,.06,D/2-.015]);box(.03,.12,D,mDark,[-W/2+.015,.06,0]);box(.03,.12,D,mDark,[W/2-.015,.06,0]);
+
+/* ---------- hotspots ---------- */
+const HOT=[];
+function hot(obj,id,name){obj.userData.id=id;obj.userData.name=name;HOT.push(obj);obj.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.userData.hotRoot=obj}})}
+function setGlow(obj,on){obj.traverse(o=>{if(o.isMesh&&o.material.emissive){o.material.emissive.setHex(on?0x2a2214:0x000000)}})}
+
+/* window (front wall) */
+const win=new THREE.Group();win.position.set(.7,1.62,-D/2+.01);room.add(win);
+const outside=cv(256,256,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#0b1626');gr.addColorStop(1,'#1b2a3e');g.fillStyle=gr;g.fillRect(0,0,w,h);
+  const r=g.createRadialGradient(w*.75,h*.35,0,w*.75,h*.35,w*.45);r.addColorStop(0,'rgba(170,200,255,.75)');r.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=r;g.fillRect(0,0,w,h);
+  g.fillStyle='#070b12';g.fillRect(0,h*.62,w,h);g.fillRect(w*.08,h*.3,w*.3,h*.5);g.fillStyle='rgba(255,210,120,.0)';});
+const glassM=new THREE.MeshBasicMaterial({map:outside,toneMapped:false,color:0x8899aa});
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(.9,.8),glassM);win.add(glass);
+const fr=M({color:0x2a2018});
+box(1,.06,.08,fr,[0,.43,0],win,false);box(1,.06,.08,fr,[0,-.43,0],win,false);box(.06,.92,.08,fr,[-.48,0,0],win,false);box(.06,.92,.08,fr,[.48,0,0],win,false);
+box(.04,.86,.05,fr,[0,0,.01],win,false);box(.92,.04,.05,fr,[0,.05,.01],win,false);
+box(1.1,.05,.18,mWood,[0,-.47,.06],win);
+const rollT=cv(256,256,(g,w,h)=>{g.fillStyle='#17140f';g.fillRect(0,0,w,h);noise(g,w,h,5000,.08);g.strokeStyle='rgba(60,50,35,.5)';for(let y=0;y<h;y+=18){g.beginPath();g.moveTo(0,y+rnd(-2,2));g.lineTo(w,y+rnd(-2,2));g.stroke()}});
+const roll=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.9),M({map:rollT,roughness:1,side:THREE.DoubleSide}));roll.position.set(0,.45,.07);roll.geometry.translate(0,-.45,0);roll.scale.y=.04;win.add(roll);
+const rollTube=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,1.06,12),M({color:0x1b1712}));rollTube.rotation.z=Math.PI/2;rollTube.position.set(0,.47,.08);win.add(rollTube);
+hot(win,'window','Okno a zatemňovací roleta');
+
+/* vyhláška */
+const vyhT=cv(512,720,(g,w,h)=>{g.fillStyle='#d9cfb4';g.fillRect(0,0,w,h);noise(g,w,h,8000,.06);g.fillStyle='#1a1a1a';g.textAlign='center';
+  g.font='bold 44px Georgia';g.fillText('BEKANNTMACHUNG',w/2,80);g.font='bold 40px Georgia';g.fillText('VYHLÁŠKA',w/2,130);
+  g.fillStyle='#8b1a12';g.fillRect(40,150,w-80,6);g.fillStyle='#1a1a1a';g.font='26px Georgia';
+  ['Verdunkelung · Zatemnění','','Od soumraku do svítání','musí být všechna okna','zatemněna tak, aby ven','nepronikl ani paprsek světla.','','Porušení se trestá.'].forEach((l,i)=>g.fillText(l,w/2,210+i*44));
+  g.font='italic 20px Georgia';g.fillText('Der Polizeipräsident · Policejní ředitel',w/2,h-50);
+  g.fillStyle='rgba(60,40,20,.18)';g.fillRect(0,h-120,w,120)});
+const vyh=new THREE.Mesh(new THREE.PlaneGeometry(.42,.59),M({map:vyhT,roughness:1}));vyh.position.set(-.55,1.58,-D/2+.012);room.add(vyh);
+hot(vyh,'notice','Vyhláška na zdi');
+
+/* shelves (left wall) */
+const shelf=new THREE.Group();shelf.position.set(-W/2+.27,0,-.2);room.add(shelf);
+[.0,.75,1.85].forEach(z=>{});
+for(const sx of [-.2,.2])for(const sz of [-1.3,0,1.3])box(.05,2.1,.05,mWood,[sx,1.05,sz],shelf);
+const levels=[.35,.95,1.55,2.05];
+levels.forEach(y=>box(.48,.035,2.7,mWood,[0,y,0],shelf));
+const jarM=new THREE.MeshPhysicalMaterial({color:0x8fa08a,roughness:.15,transmission:.6,thickness:.02,transparent:true,opacity:.75});
+const fillCols=[0x7a3b1c,0xb98a2e,0x5b6b2a,0x9a4a2a,0x3f2a1a];
+for(let i=0;i<14;i++){const y=levels[2]+.002,z=-1.25+i*.19+rnd(-.03,.03);const h=rnd(.14,.22),r=rnd(.045,.06);
+  const j=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,14),jarM);j.position.set(rnd(-.08,.08),y+h/2,z);shelf.add(j);
+  const f=new THREE.Mesh(new THREE.CylinderGeometry(r*.9,r*.9,h*.7,12),M({color:fillCols[i%5]}));f.position.copy(j.position);f.position.y-=h*.12;shelf.add(f);
+  const l=new THREE.Mesh(new THREE.CylinderGeometry(r*1.02,r*1.02,.02,14),mIron);l.position.copy(j.position);l.position.y+=h/2;shelf.add(l)}
+const tinM=M({color:0x6d6a60,metalness:.7,roughness:.45});
+for(let i=0;i<10;i++){const t=new THREE.Mesh(new THREE.CylinderGeometry(.045,.045,.11,14),tinM);t.position.set(rnd(-.1,.1),levels[3]+.055,-1.2+i*.26);t.castShadow=true;shelf.add(t)}
+function sack(w,h,col){const g=new THREE.SphereGeometry(1,16,12);const p=g.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const n=1+.08*Math.sin(x*7+z*5)+.05*Math.sin(y*9);p.setXYZ(i,x*w*n,y*h*(y<0?.7:1)*n,z*w*.8*n)}g.computeVertexNormals();
+  const m=new THREE.Mesh(g,M({color:col,roughness:1,map:sackT}));m.castShadow=true;m.receiveShadow=true;return m}
+const sackT=cv(256,256,(g,w,h)=>{g.fillStyle='#8a7350';g.fillRect(0,0,w,h);g.strokeStyle='rgba(50,38,20,.35)';for(let i=0;i<w;i+=4){g.beginPath();g.moveTo(i,0);g.lineTo(i,h);g.stroke();g.beginPath();g.moveTo(0,i);g.lineTo(w,i);g.stroke()}noise(g,w,h,4000,.08)});
+sackT.wrapS=sackT.wrapT=THREE.RepeatWrapping;
+for(let i=0;i<3;i++){const s=sack(.2,.17,0xd8cbb0);s.position.set(0,levels[0]+.13,-.9+i*.55);s.rotation.y=rnd(0,3);shelf.add(s)}
+for(let i=0;i<2;i++){const s=sack(.19,.16,0xc9bb9c);s.position.set(0,levels[1]+.12,.55+i*.5);shelf.add(s)}
+/* bread + milk on shelf */
+const food=new THREE.Group();food.position.set(.02,levels[1]+.02,-.55);shelf.add(food);
+const breadG=new THREE.SphereGeometry(1,20,14);breadG.scale(.13,.075,.1);
+const bread=new THREE.Mesh(breadG,M({color:0x6b3f1c,roughness:.8}));bread.position.y=.06;bread.castShadow=true;food.add(bread);
+const milk=new THREE.Group();milk.position.set(0,0,.22);food.add(milk);
+const bottle=new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,.2,14),new THREE.MeshPhysicalMaterial({color:0xf2f0ea,roughness:.2,transmission:.2}));bottle.position.y=.1;milk.add(bottle);
+const neck=new THREE.Mesh(new THREE.CylinderGeometry(.022,.035,.06,12),bottle.material);neck.position.y=.23;milk.add(neck);
+hot(food,'food','Chleba a láhev mléka');
+hot(shelf,'shelf','Regál');
+
+/* table + scale + lamp (front-right corner) */
+const table=new THREE.Group();table.position.set(1.65,0,-1.45);room.add(table);
+box(1.3,.05,.7,mWood,[0,.82,0],table);
+for(const x of [-.6,.6])for(const z of [-.3,.3])box(.06,.8,.06,mWood,[x,.4,z],table);
+const scale=new THREE.Group();scale.position.set(-.25,.845,.02);table.add(scale);
+box(.42,.05,.26,mIron,[0,.025,0],scale);
+const drawer=box(.26,.05,.02,mBrass,[0,.025,.135],scale);
+box(.05,.32,.05,mIron,[.12,.2,-.05],scale);
+const beam=box(.36,.025,.03,mIron,[.12,.37,-.05],scale);
+const pan=new THREE.Mesh(new THREE.CylinderGeometry(.12,.09,.035,24,1,true),mBrass);pan.position.set(-.06,.12,0);scale.add(pan);
+const panB=new THREE.Mesh(new THREE.CircleGeometry(.09,24),mBrass);panB.rotation.x=-Math.PI/2;panB.position.set(-.06,.103,0);scale.add(panB);
+box(.02,.07,.02,mIron,[-.06,.07,0],scale);
+const plat=box(.16,.012,.14,mIron,[.12,.06,.04],scale);
+hot(scale,'scale','Decimální váha');
+const lamp=new THREE.Group();lamp.position.set(.35,.845,-.05);table.add(lamp);
+const lb=new THREE.Mesh(new THREE.CylinderGeometry(.07,.09,.08,20),mBrass);lb.position.y=.04;lamp.add(lb);
+const lgl=new THREE.Mesh(new THREE.SphereGeometry(.07,20,14),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.85,transparent:true,opacity:.5}));lgl.scale.y=1.4;lgl.position.y=.17;lamp.add(lgl);
+const flame=new THREE.Mesh(new THREE.SphereGeometry(.018,10,8),new THREE.MeshBasicMaterial({color:0xffc070,toneMapped:false}));flame.scale.y=1.8;flame.position.y=.15;flame.visible=false;lamp.add(flame);
+const lc=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,.05,14),mBrass);lc.position.y=.29;lamp.add(lc);
+const lampL=new THREE.PointLight(0xffa850,0,12,1.25);lampL.position.set(0,.2,0);lampL.castShadow=true;lampL.shadow.mapSize.set(isTouch?512:1024,isTouch?512:1024);lampL.shadow.bias=-.004;lampL.shadow.radius=4;lamp.add(lampL);
+hot(lamp,'lamp','Petrolejová lampa');
+
+/* shop door + crack (right wall) */
+const sdoor=new THREE.Group();sdoor.position.set(W/2-.01,0,.95);sdoor.rotation.y=-Math.PI/2;room.add(sdoor);
+box(.84,2.04,.05,M({map:doorT}),[0,1.02,0],sdoor);
+box(.04,.04,.06,mBrass,[.35,1,.03],sdoor);
+box(1.02,.07,.07,mDark,[0,2.08,0],sdoor);box(.07,2.1,.07,mDark,[-.48,1.05,0],sdoor);box(.07,2.1,.07,mDark,[.48,1.05,0],sdoor);
+const crackM=new THREE.MeshBasicMaterial({color:0xffb766,toneMapped:false,transparent:true,opacity:.95});
+const crack=new THREE.Mesh(new THREE.PlaneGeometry(.018,2.0),crackM);crack.position.set(.432,1.02,.0);sdoor.add(crack);
+const crackB=new THREE.Mesh(new THREE.PlaneGeometry(.9,.012),crackM);crackB.position.set(0,.006,.03);sdoor.add(crackB);
+const crackL=new THREE.PointLight(0xffa860,1.2,3.5,2);crackL.position.set(W/2-.3,.6,1.3);room.add(crackL);
+const floorSlit=new THREE.Mesh(new THREE.PlaneGeometry(.9,.5),new THREE.MeshBasicMaterial({color:0xffa860,transparent:true,opacity:.07,toneMapped:false,depthWrite:false}));floorSlit.rotation.x=-Math.PI/2;floorSlit.position.set(W/2-.26,.003,.95);floorSlit.rotation.z=Math.PI/2;room.add(floorSlit);
+hot(sdoor,'shopdoor','Dveře do krámu');
+
+/* apron on hook */
+const apron=new THREE.Group();apron.position.set(W/2-.04,1.1,-.35);apron.rotation.y=-Math.PI/2;room.add(apron);
+const apG=new THREE.PlaneGeometry(.55,.85,8,10);{const p=apG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.03*Math.sin(x*14)+.02*(y<0?Math.sin(y*6):0));p.setX(i,x*(1+(.2-y)*.25))}apG.computeVertexNormals()}
+const apT=cv(256,384,(g,w,h)=>{g.fillStyle='#cfc5ad';g.fillRect(0,0,w,h);for(let i=0;i<30;i++){g.fillStyle=`rgba(${rnd(90,130)|0},20,15,${rnd(.08,.25)})`;g.beginPath();g.ellipse(rnd(0,w),rnd(h*.3,h),rnd(4,18),rnd(3,12),rnd(0,3),0,7);g.fill()}noise(g,w,h,6000,.07);g.fillStyle='rgba(60,50,30,.2)';g.fillRect(w*.25,h*.55,w*.5,h*.18)});
+const ap=new THREE.Mesh(apG,M({map:apT,roughness:1,side:THREE.DoubleSide}));ap.position.y=-.3;ap.castShadow=true;apron.add(ap);
+box(.04,.04,.08,mIron,[0,.15,-.02],apron);
+hot(apron,'apron','Řeznická zástěra na háku');
+
+/* back door (back wall) */
+const bdoor=new THREE.Group();bdoor.position.set(-.55,0,D/2-.01);bdoor.rotation.y=Math.PI;room.add(bdoor);
+const bdPanel=new THREE.Group();bdPanel.position.set(-.44,0,0);bdoor.add(bdPanel);
+box(.88,1.95,.05,M({map:doorT,color:0x8a8a8a}),[.44,.975,0],bdPanel);
+box(.04,.18,.03,mIron,[.78,1,.03],bdPanel);box(.1,.03,.05,mIron,[.78,1.05,.05],bdPanel);
+box(1,.07,.07,mDark,[0,1.98,0],bdoor);box(.07,2,.07,mDark,[-.47,1,0],bdoor);box(.07,2,.07,mDark,[.47,1,0],bdoor);
+hot(bdoor,'backdoor','Zadní dveře do dvora');
+
+/* crate (back-right) */
+const crate=new THREE.Group();crate.position.set(1.55,0,1.35);crate.rotation.y=-.25;room.add(crate);
+const cM=M({map:crateT});
+box(.8,.5,.55,cM,[0,.25,0],crate);
+const lid=new THREE.Group();lid.position.set(0,.5,-.275);crate.add(lid);
+box(.82,.05,.57,cM,[0,.025,.285],lid);
+const hasp=box(.06,.1,.02,mIron,[0,-.04,.575],lid);
+const padlock=new THREE.Group();padlock.position.set(0,.42,.29);crate.add(padlock);
+box(.07,.07,.03,mBrass,[0,0,0],padlock);
+const shk=new THREE.Mesh(new THREE.TorusGeometry(.024,.006,6,12,Math.PI),mIron);shk.position.y=.035;padlock.add(shk);
+const chalk=cv(256,128,(g,w,h)=>{g.fillStyle='rgba(0,0,0,0)';g.fillRect(0,0,w,h);g.fillStyle='rgba(235,230,215,.85)';g.font='36px Caveat, cursive';g.fillText('Co neustřihnu,',14,50);g.fillText('to platí.',40,95)});
+const chalkM=new THREE.Mesh(new THREE.PlaneGeometry(.4,.2),new THREE.MeshStandardMaterial({map:chalk,transparent:true,roughness:1}));chalkM.position.set(-.18,.3,.278);crate.add(chalkM);
+const meat=new THREE.Group();meat.position.set(.15,.42,0);crate.add(meat);
+const paperM=M({color:0xc9c1ad,roughness:1});const mt=new THREE.Mesh(new THREE.BoxGeometry(.22,.07,.16),paperM);meat.add(mt);
+const mt2=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),M({color:0x7a2a22,roughness:.6}));mt2.scale.set(1.2,.5,.9);mt2.position.set(-.04,.04,0);meat.add(mt2);
+meat.visible=false;
+const wset=new THREE.Group();wset.position.set(-.18,.42,0);crate.add(wset);
+[.04,.032,.026,.02].forEach((r,i)=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(r,r,r*1.6,16),mIron);c.position.set(i*.07,r*.8,0);wset.add(c)});
+wset.visible=false;
+hot(crate,'crate','Bedna s visacím zámkem');
+
+/* potato sacks (front-left corner) */
+const pot=new THREE.Group();pot.position.set(-1.75,0,-1.55);room.add(pot);
+[[0,.2,0,.27],[.45,.2,.1,.25],[.2,.52,0,.24]].forEach(([x,y,z,s])=>{const k=sack(s,.22,0xa48b62);k.position.set(x,y,z);k.rotation.y=rnd(0,3);pot.add(k)});
+for(let i=0;i<7;i++){const p=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),M({color:0x7a5a34}));p.scale.set(1.2,.9,1);p.position.set(rnd(.4,.9),.03,rnd(.2,.5));pot.add(p)}
+hot(pot,'potatoes','Pytle brambor');
+
+/* broom & bucket for detail */
+const broom=new THREE.Group();broom.position.set(W/2-.15,0,1.65);broom.rotation.z=.12;room.add(broom);
+box(.03,1.3,.03,mWood,[0,.75,0],broom);box(.25,.1,.06,M({color:0x6b5a3a}),[0,.08,0],broom);
+const bucket=new THREE.Mesh(new THREE.CylinderGeometry(.15,.12,.28,18,1,true),M({color:0x5a5a55,metalness:.6,roughness:.5,side:THREE.DoubleSide}));bucket.position.set(-2.1,.14,1.4);bucket.castShadow=true;room.add(bucket);
+
+/* lights */
+const hemi=new THREE.HemisphereLight(0x3a4a66,0x120d08,.35);scene.add(hemi);
+const winL=new THREE.SpotLight(0x86a2d4,22,9,.55,.7,1.4);winL.position.set(.9,2.5,-3.6);winL.target.position.set(.2,0,.8);scene.add(winL,winL.target);
+const winFill=new THREE.PointLight(0x6d86b8,.8,4,2);winFill.position.set(.7,1.6,-1.6);scene.add(winFill);
+
+/* ---------- audio ---------- */
+let AC=null,master=null,muted=false,noiseBuf=null,rainG=null;
+function initAudio(){if(AC)return;try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
+  master=AC.createGain();master.gain.value=.9;master.connect(AC.destination);
+  noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const rn=AC.createBufferSource();rn.buffer=noiseBuf;rn.loop=true;const bp=AC.createBiquadFilter();bp.type='bandpass';bp.frequency.value=1800;bp.Q.value=.4;const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2600;
+  rainG=AC.createGain();rainG.gain.value=.05;rn.connect(bp);bp.connect(lp);lp.connect(rainG);rainG.connect(master);rn.start();
+  setInterval(()=>{if(!AC||muted)return;const t=AC.currentTime;const o=AC.createOscillator();o.type='square';o.frequency.value=1900;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.012,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+.03);const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+.04)},1000)}
+function nb(dur,f,q,vol,type='bandpass',delay=0){if(!AC)return;const t=AC.currentTime+delay;const s=AC.createBufferSource();s.buffer=noiseBuf;const fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=AC.createGain();g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl);fl.connect(g);g.connect(master);s.start(t,Math.random());s.stop(t+dur+.05)}
+function tone(f,dur,vol,type='sine',delay=0,f2){if(!AC)return;const t=AC.currentTime+delay;const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+dur);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.05)}
+const SND={
+  click(){nb(.05,3000,2,.25);tone(1400,.05,.05,'square')},
+  lock(){nb(.08,2200,3,.35);nb(.12,900,3,.25,'bandpass',.08);tone(300,.15,.08,'triangle',.08)},
+  match(){nb(.25,4000,.8,.4,'highpass');nb(.6,1200,.6,.08,'bandpass',.15)},
+  roll(){if(!AC)return;const t=AC.currentTime;for(let i=0;i<8;i++)nb(.07,rnd(1500,3000),2,.12,'bandpass',i*.06)},
+  pick(){nb(.08,1800,2,.2);tone(660,.12,.04,'triangle')},
+  paper(){for(let i=0;i<4;i++)nb(.06,rnd(2500,5000),1.5,.15,'bandpass',i*.05)},
+  door(){if(!AC)return;const t=AC.currentTime;const o=AC.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(180,t);o.frequency.linearRampToValueAtTime(260,t+.5);o.frequency.linearRampToValueAtTime(150,t+1.1);const f=AC.createBiquadFilter();f.type='bandpass';f.frequency.value=700;f.Q.value=6;const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.09,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(f);f.connect(g);g.connect(master);o.start(t);o.stop(t+1.3)},
+  whistle(){if(!AC)return;const t=AC.currentTime;const o=AC.createOscillator();o.frequency.value=2700;const l=AC.createOscillator();l.frequency.value=28;const lg=AC.createGain();lg.gain.value=180;l.connect(lg);lg.connect(o.frequency);const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.05);g.gain.setValueAtTime(.12,t+.9);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=2200;o.connect(lp);lp.connect(g);g.connect(master);o.start(t);l.start(t);o.stop(t+1.2);l.stop(t+1.2)},
+  steps(n=6,vol=.25){for(let i=0;i<n;i++){nb(.09,220,1.2,vol,'lowpass',i*.55);nb(.04,900,2,vol*.3,'bandpass',i*.55)}},
+  voice(len=2,base=120,vol=.14){if(!AC)return;const t=AC.currentTime;const o=AC.createOscillator();o.type='sawtooth';const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=700;const f1=AC.createBiquadFilter();f1.type='bandpass';f1.Q.value=5;const g=AC.createGain();g.gain.value=.0001;
+    o.connect(f1);f1.connect(lp);lp.connect(g);g.connect(master);let tt=t;while(tt<t+len){const d=rnd(.08,.22);o.frequency.setValueAtTime(base*rnd(.85,1.25),tt);f1.frequency.setValueAtTime(rnd(400,1100),tt);g.gain.setValueAtTime(Math.random()<.18?.0001:vol,tt);tt+=d}g.gain.setValueAtTime(.0001,tt);o.start(t);o.stop(tt+.05)},
+  chime(){[880,1320,1760].forEach((f,i)=>tone(f,1.6,.05,'sine',i*.02))},
+  drawer(){nb(.3,600,1,.3,'lowpass');tone(880,.25,.06,'triangle',.25);tone(1320,.4,.04,'triangle',.3)}
+};
+$('#vol').onclick=()=>{muted=!muted;if(master)master.gain.value=muted?0:.9;$('#vol').textContent='Zvuk: '+(muted?'vyp':'zap')};
+
+/* ---------- UI helpers ---------- */
+let subT=null;const subQ=[];let subBusy=false;
+function say(who,txt,ms){subQ.push([who,txt,ms||Math.max(2600,txt.length*55)]);if(!subBusy)nextSub()}
+function nextSub(){const it=subQ.shift();if(!it){subBusy=false;$('#sub').classList.remove('on');return}subBusy=true;$('#sub b').textContent=it[0];$('#sub span').textContent=it[1];$('#sub').classList.add('on');clearTimeout(subT);subT=setTimeout(()=>{$('#sub').classList.remove('on');setTimeout(nextSub,350)},it[2])}
+function goal(t){$('#goal').textContent=t}
+const INV=[];
+function addInv(id,label,fn){if(INV.find(i=>i.id===id))return;INV.push({id,label,fn});renderInv(id)}
+function remInv(id){const i=INV.findIndex(x=>x.id===id);if(i>=0)INV.splice(i,1);renderInv()}
+function renderInv(nw){$('#inv').innerHTML='';INV.forEach(it=>{const b=document.createElement('button');b.textContent=it.label;if(it.id===nw)b.className='new';b.onclick=()=>{SND.paper();it.fn&&it.fn()};$('#inv').appendChild(b)})}
+function modal(html,onOpen){$('#sheet').innerHTML='<button class="x" aria-label="Zavřít">×</button>'+html;$('#modal').classList.add('on');document.body.classList.add('modal-on');$('#sheet .x').onclick=closeModal;onOpen&&onOpen($('#sheet'))}
+function closeModal(){$('#modal').classList.remove('on');document.body.classList.remove('modal-on')}
+$('#modal').addEventListener('pointerdown',e=>{if(e.target.id==='modal')closeModal()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+/* ---------- content panels ---------- */
+function showCard(){S.cardSeen=true;const nums={3:4,6:1,10:7};let h='';for(let i=0;i<12;i++){const n=nums[i];h+=n!==undefined?`<div class="cp"><i>${n}</i>CHLÉB<br>250 g</div>`:'<div class="cp cut">x</div>'}
+  modal(`<h3>Potravinový lístek</h3><p class="mono" style="color:#6b604f">Chléb a mouka · přídělové období · Věra N.</p><div class="card">${h}</div>
+  <p>Každý ústřižek platí na 250 g chleba. Když řezník prodá chleba, ústřižek ustřihne. Na lístku zbyly tři neustřižené.</p>
+  <p class="src">Podoba lístku je zjednodušená.</p>`);
+  if(S.lamp&&!S.crate)setTimeout(()=>say('Věra','„Co neustřihnu, to platí…“ To čísílko v rohu ústřižků. Čtyři, jedna, sedm?'),400)}
+function showMomNote(){modal(`<h3>Maminčin vzkaz</h3><p class="note">Věruško, pro paní Löwyovou chleba a mléko na naše lístky. Dej mu ty tři ústřižky na chleba, co ještě nejsou ustřižené. Nikomu nic neříkej a hned domů. Máma</p>`)}
+function showNotice(){SND.paper();modal(`<div class="paper"><h4>BEKANNTMACHUNG · VYHLÁŠKA</h4><p style="text-align:center">Verdunkelung · Zatemnění</p><p>Od soumraku do svítání musí být všechna okna zatemněna tak, aby ven nepronikl ani paprsek světla. Porušení se trestá.</p><p style="text-align:center;font-style:italic">Der Polizeipräsident · Policejní ředitel</p></div><p class="src">Text vyhlášky je zjednodušený, inspirovaný dobovými dvojjazyčnými vyhláškami.</p>`);
+  if(!S.roleta)setTimeout(()=>say('Věra','Když rozsvítím a okno nebude zatemněné, uvidí to strážník z ulice.'),300)}
+function showLock(){const v=[0,0,0];modal(`<h3>Visací zámek</h3><p>Tři kolečka s čísly. Na víku bedny je křídou napsáno: <i>„Co neustřihnu, to platí.“</i></p>
+  <div class="lock">${[0,1,2].map(i=>`<div class="wh"><button data-i="${i}" data-d="1" aria-label="Nahoru">▲</button><output id="w${i}">0</output><button data-i="${i}" data-d="-1" aria-label="Dolů">▼</button></div>`).join('')}</div><p id="lockMsg" class="src">Tip: podívej se na svůj potravinový lístek.</p>`,(el)=>{
+  el.querySelectorAll('.wh button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;v[i]=(v[i]+(+b.dataset.d)+10)%10;el.querySelector('#w'+i).textContent=v[i];SND.click();
+    if(v.join('')==='417'){SND.lock();S.crate=true;el.querySelector('#lockMsg').textContent='Cvak! Zámek povolil.';setTimeout(()=>{closeModal();openCrate()},700)}})})}
+function openCrate(){padlock.visible=false;meat.visible=true;wset.visible=true;animLid=1;
+  say('Věra','Sada závaží… a pod pytlovinou maso zabalené v novinách. Maso, které nikdy nebylo na lístky.');goal('Vezmi závaží a zkus decimální váhu.')}
+function showScale(){const W=[500,200,100,50,20,10];const on=new Set();modal(`<h3>Decimální váha</h3><p>Pod miskou je malý mosazný šuplík. Na váze je přilepený lístek:</p><p class="note">Pojistka. Povolí jen na váhu tří ústřižků chleba. N.</p>
+  <svg id="scaleSvg" viewBox="0 0 420 200" aria-label="Váha"><rect x="60" y="170" width="300" height="18" fill="#2b2a28"/><rect x="250" y="60" width="14" height="110" fill="#2b2a28"/><g id="beamG"><rect x="150" y="54" width="220" height="8" fill="#2b2a28"/><circle cx="257" cy="58" r="7" fill="#a07a38"/><line x1="160" y1="62" x2="160" y2="120" stroke="#2b2a28" stroke-width="3"/><path d="M110 120 Q160 150 210 120 Z" fill="#a07a38"/></g><rect x="282" y="140" width="70" height="8" fill="#2b2a28"/><text id="tot" x="300" y="35" font-family="Courier Prime,monospace" font-size="22" fill="#1d1a15">0 g</text></svg>
+  <div class="wts">${W.map(w=>`<button data-w="${w}">${w} g</button>`).join('')}</div><p id="scMsg" class="src">Polož na misku závaží. Kolik váží tři ústřižky chleba?</p>`,(el)=>{
+  const upd=()=>{let t=0;on.forEach(w=>t+=w);el.querySelector('#tot').textContent=t+' g';const a=Math.max(-14,Math.min(14,(t-750)/30));el.querySelector('#beamG').setAttribute('transform',`rotate(${-a} 257 58)`);
+    if(t===750&&!S.drawer){S.drawer=true;SND.drawer();el.querySelector('#scMsg').textContent='Cvak. Šuplík pod miskou vyjel.';setTimeout(()=>{closeModal();openDrawer()},900)}};
+  el.querySelectorAll('.wts button').forEach(b=>b.onclick=()=>{const w=+b.dataset.w;on.has(w)?on.delete(w):on.add(w);b.classList.toggle('on');SND.click();upd()})})}
+function openDrawer(){S.key=true;drawer.position.z+=.08;addInv('key','Klíč od dvora');addInv('rnote','Řezníkův lístek',showRNote);setTimeout(showRNote,300);goal('Odemkni zadní dveře do dvora.')}
+function showRNote(){modal(`<h3>Lístek ze šuplíku</h3><p class="note">Věro, promiň, že jsem tě zamkl. Strážník čmuchal kvůli masu bokem a nesměl tě vidět. Kdyby tě chytil, šlo by i o tvoji mámu. Klíč je od dvora. Paní Löwyovou pozdravuj. N.</p>`)}
+function choice(){modal(`<h3>Maso v bedně</h3><p>Paní Löwyová maso na lístky nedostane vůbec. Kus by jí udělal radost na celý týden. Kdyby tě ale chytili s masem z černého trhu…</p>
+  <div class="btns"><button id="cA">Vzít kousek pro paní Löwyovou</button><button id="cB" class="alt">Nechat ho v bedně</button></div>`,(el)=>{
+  el.querySelector('#cA').onclick=()=>{S.meat='take';meat.visible=false;closeModal();addInv('meat','Maso v novinách');SND.pick();setTimeout(leave,600)};
+  el.querySelector('#cB').onclick=()=>{S.meat='leave';closeModal();setTimeout(leave,300)}})}
+
+/* ---------- interactions ---------- */
+let lampTimer=null;
+const ACT={
+  window(){if(!S.roleta){S.roleta=true;SND.roll();animRoll=1;say('Věra','Stáhnu papírovou roletu až dolů. Teď ven neproklouzne ani paprsek.');winL.userData.target=.4;if(S.matches)goal('Rozsviť lampu.');else goal('Najdi, čím rozsvítit lampu.')}else say('Věra','Roleta je stažená. Zatemněno.')},
+  notice(){showNotice()},
+  apron(){if(!S.matches){S.matches=true;SND.pick();addInv('matches','Zápalky');say('Věra','V kapse zástěry nahmatám krabičku zápalek.');goal(S.roleta?'Rozsviť lampu.':'Než rozsvítíš, zatemni okno.')}else say('Věra','Zástěra je od krve a páchne masem.')},
+  lamp(){if(S.lamp)return say('Věra','Lampa svítí. Hlavně ji neshodit.');if(!S.matches)return say('Věra','Petrolejová lampa. Bez zápalek ji nerozsvítím.');
+    SND.match();lightLamp(true);
+    if(!S.roleta){S.lampTries++;clearTimeout(lampTimer);lampTimer=setTimeout(()=>{SND.whistle();say('Hlas z ulice','„Zhasnout! Zatemnění! Kdo tam svítí?!“');setTimeout(()=>{lightLamp(false);say('Věra','Rychle sfouknout… Nejdřív musím stáhnout roletu.')},1600)},2200)}
+    else{S.lamp=true;say('Věra','Knot chytne a sklad se naplní teplým světlem.');goal(S.cardSeen?'Otevři bednu se zámkem.':'Rozhlédni se. Co je v bedně se zámkem?')}},
+  shopdoor(){SND.click();say('Věra','Zamčeno. Za dveřmi jsou slyšet hlasy… a kroky.');if(!S.lamp)voices()},
+  backdoor(){if(!S.key)return say('Věra','Zadní dveře do dvora. Zamčené. Klíč tu nikde nevidím.');if(!S.bread)return say('Věra','Bez chleba a mléka pro paní Löwyovou nepůjdu. Leží na regálu.');
+    if(S.crate&&S.meat===null)return choice();leave()},
+  crate(){if(!S.lamp)return say('Věra','Bedna. Je tu taková tma, že nevidím ani na zámek.');if(!S.crate)return showLock();
+    if(!S.weights){S.weights=true;wset.visible=false;SND.pick();addInv('weights','Závaží');say('Věra','Vezmu závaží. Na pultě v krámě má řezník asi jiná…');goal('Zkus závaží na decimální váze.')}else say('Věra','V bedně zůstalo maso v novinách.')},
+  scale(){if(!S.lamp)return say('Věra','Něco kovového na stole. Bez světla nic nepoznám.');if(S.drawer)return say('Věra','Šuplík je prázdný.');if(!S.weights)return say('Věra','Decimálka. Pod miskou je zamčený šuplík a na váze lístek. Ale závaží tu chybí.');showScale()},
+  food(){if(!S.lamp)return say('Věra','Na regálu něco voní. Chleba?');if(S.bread)return;S.bread=true;food.visible=false;SND.pick();addInv('bread','Chleba a mléko');say('Věra','Bochník a láhev mléka. Tohle je pro paní Löwyovou.')},
+  shelf(){if(!S.lamp)return say('Věra','Regál. Ve tmě nahmatám jen pytle a sklenice.');say('Věra',S.bread?'Sklenice s marmeládou, okurky, mouka. Všechno jen na lístky.':'Sklenice, mouka… a na prostřední polici chleba a mléko.')},
+  potatoes(){say('Věra','Pytle brambor. Na jednom je cedulka: „Jen na příděl.“')}
+};
+function lightLamp(on){flame.visible=on;lampL.userData.target=on?5.5:0;hemi.userData.target=on?1.0:.35}
+let voicesPlayed=0;
+function voices(){if(!AC)return;voicesPlayed++;SND.steps(4,.2);setTimeout(()=>{SND.voice(2.2,105,.12);say('Za dveřmi (strážník)',voicesPlayed%2?'„Tak co, pane Nováku, nic bokem? Žádné maso pod pultem?“':'„Ještě se sem vrátím. A ať tu nikoho nevidím.“')},1200);
+  setTimeout(()=>{SND.voice(2,140,.1);say('Za dveřmi (řezník)',voicesPlayed%2?'„Kdepak, pane strážmistře. Jen co je na lístky, jak se patří.“':'„Jistě, pane strážmistře. Dobrou noc.“')},5000);shadowPass=1}
+
+/* ---------- leave & ending ---------- */
+function leave(){if(S.ended)return;S.ended=true;SND.lock();setTimeout(()=>SND.door(),300);animDoor=1;
+  setTimeout(()=>{fade=1},900);setTimeout(ending,2600)}
+function ending(){$('#end').classList.add('on');$('#hud').style.display='none';$('#inv').style.display='none';
+  const L=[['','Dvorek je mokrý a tmavý. Přes pavlač k paní Löwyové je to jen pár kroků, ale každý z nich slyšíš.'],['','Zaťukáš. Dvakrát krátce, jednou dlouze, jak to domluvila máma.']];
+  if(S.meat==='take')L.push(['Paní Löwyová','„Chleba… a maso? Věruško, víš, co by vám udělali, kdyby vás s tím chytili?“'],['','Chvíli se na balíček dívá. Pak ho rychle schová pod zástěru a pohladí tě po vlasech.'],['Paní Löwyová','„Uvařím z toho polévku na tři dny. Vyřiď mámě, že na vás nezapomenu.“']);
+  else L.push(['Paní Löwyová','„Chleba a mléko… Děkuju, Věruško. Pozdravuj maminku.“'],['','Zavírá dveře opatrně, aby nebylo slyšet klapnutí.'],['Paní Löwyová','„A běž rychle domů. Ať tě nikdo nevidí odcházet.“']);
+  L.push(['','Venku začíná zatemnění. Ulice zhasne, jako by někdo zavřel šuplík.']);
+  $('#smallH').textContent=S.meat==='take'?'Dvanáctiletá holka donesla sousedce chleba, mléko a kus masa z černého trhu. Riskovala tím celou rodinu. Pro paní Löwyovou to byla polévka na tři dny.':'Dvanáctiletá holka donesla sousedce chleba a mléko na lístky své rodiny. Maso nechala ve skladu, protože riziko bylo příliš velké. I tenhle malý nákup byl odvaha.';
+  const box=$('#endTxt');box.innerHTML='';L.forEach(([w,t],i)=>{setTimeout(()=>{if(w){const p=document.createElement('p');p.className='who on';p.textContent=w;box.appendChild(p)}const p=document.createElement('p');p.textContent=t;box.appendChild(p);requestAnimationFrame(()=>p.classList.add('on'));if(w)SND.voice(1.6,w.includes('Löwy')?190:150,.06)},600+i*2600)});
+  setTimeout(()=>$('#endInfo').classList.add('on'),600+L.length*2600)}
+$('#again').onclick=()=>location.reload();
+
+/* ---------- input ---------- */
+const ray=new THREE.Raycaster();const mp=new THREE.Vector2();let drag=null,moved=0,hover=null;
+const cvs=R.domElement;
+cvs.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,yaw:P.yaw,pitch:P.pitch};moved=0;cvs.setPointerCapture(e.pointerId)});
+cvs.addEventListener('pointermove',e=>{if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;moved=Math.max(moved,Math.abs(dx)+Math.abs(dy));const k=isTouch?.006:.0045;P.yaw=drag.yaw+dx*k;P.pitch=Math.max(-1.1,Math.min(1,drag.pitch+dy*k));}
+  else pick(e.clientX,e.clientY,true)});
+cvs.addEventListener('pointerup',e=>{const was=drag;drag=null;if(was&&moved<8){const h=pick(e.clientX,e.clientY,false);if(h&&S.started&&!S.ended){ACT[h.userData.id]&&ACT[h.userData.id]()}}});
+cvs.addEventListener('pointerleave',()=>{if(!drag)setHover(null)});
+function pick(x,y,hov){mp.set(x/innerWidth*2-1,-(y/innerHeight)*2+1);ray.setFromCamera(mp,cam);const hits=ray.intersectObjects(HOT,true);let h=null;for(const it of hits){let o=it.object;while(o&&!o.userData.id)o=o.parent;if(o&&o.visible!==false&&isVis(o)){h=o;break}}
+  if(hov){setHover(h,x,y)}return h}
+function isVis(o){while(o){if(o.visible===false)return false;o=o.parent}return true}
+function setHover(h,x,y){if(hover&&hover!==h)setGlow(hover,false);hover=h;const tip=$('#tip');if(h){setGlow(h,true);tip.textContent=h.userData.name;tip.style.left=(x+14)+'px';tip.style.top=(y+10)+'px';tip.style.opacity=1;cvs.style.cursor='pointer'}else{tip.style.opacity=0;cvs.style.cursor='grab'}}
+const keys={};addEventListener('keydown',e=>keys[e.code]=true);addEventListener('keyup',e=>keys[e.code]=false);
+
+/* ---------- start ---------- */
+$('#btnGo').onclick=()=>{initAudio();if(AC&&AC.state==='suspended')AC.resume();$('#intro').classList.add('off');S.started=true;
+  addInv('card','Potravinový lístek',showCard);addInv('mom','Maminčin vzkaz',showMomNote);
+  goal('Dostaň se ze skladu ven. Nejdřív potřebuješ světlo.');
+  setTimeout(()=>say('Věra','Tma. Řezník zamkl. Musím odsud pryč dřív, než začne zatemnění.'),900);
+  setTimeout(voices,6000);setInterval(()=>{if(!S.ended&&Math.random()<.5)voices()},45000)};
+
+/* ---------- loop ---------- */
+let animRoll=0,animLid=0,animDoor=0,fade=0,shadowPass=0,last=performance.now();
+lampL.userData.target=0;hemi.userData.target=.35;winL.userData.target=22;
+const fwd=new THREE.Vector3();
+function frame(now){requestAnimationFrame(frame);if(document.hidden)return;const dt=Math.min(.05,(now-last)/1000);last=now;const t=now/1000;
+  const sp=1.4*dt;let mx=0,mz=0;if(keys.KeyW||keys.ArrowUp)mz-=1;if(keys.KeyS||keys.ArrowDown)mz+=1;if(keys.KeyA)mx-=1;if(keys.KeyD)mx+=1;if(keys.ArrowLeft)P.yaw+=1.6*dt;if(keys.ArrowRight)P.yaw-=1.6*dt;
+  if(S.started&&!S.ended&&(mx||mz)){const s=Math.sin(P.yaw),c=Math.cos(P.yaw);P.x+= (mx*c+mz*s)*sp;P.z+=(-mx*s+mz*c)*sp;P.x=Math.max(-1.6,Math.min(1.5,P.x));P.z=Math.max(-.7,Math.min(1.2,P.z))}
+  const bob=(mx||mz)?Math.sin(t*9)*.015:Math.sin(t*1.3)*.004;
+  cam.position.set(P.x,P.y+bob,P.z);cam.rotation.set(P.pitch,P.yaw,0,'YXZ');
+  /* lights easing */
+  lampL.intensity+=(lampL.userData.target-lampL.intensity)*Math.min(1,dt*3);
+  if(flame.visible){const fl=1+Math.sin(t*13)*.04+Math.sin(t*31)*.03+(Math.random()-.5)*.05;lampL.intensity*=fl;flame.scale.set(1,1.8*fl,1)}
+  hemi.intensity+=(hemi.userData.target-hemi.intensity)*Math.min(1,dt*2);
+  winL.intensity+=(winL.userData.target-winL.intensity)*Math.min(1,dt*2);winFill.intensity=winL.intensity/22*.8;glassM.color.setScalar(.2+.6*winL.intensity/22);
+  crackM.opacity=.85+Math.sin(t*2.1)*.05;
+  if(shadowPass>0){shadowPass+=dt*.45;const k=shadowPass-1;crackL.intensity=k>0&&k<1?1.2*(1-Math.sin(k*Math.PI)*.9):1.2;crackM.opacity*=k>0&&k<1?(1-Math.sin(k*Math.PI)*.8):1;if(shadowPass>2.2)shadowPass=0}
+  if(animRoll>0&&roll.scale.y<1){roll.scale.y=Math.min(1,roll.scale.y+dt*1.6)}
+  if(animLid>0&&lid.rotation.x>-1.9){lid.rotation.x-=dt*2.2}
+  if(animDoor>0&&bdPanel.rotation.y<1.2){bdPanel.rotation.y+=dt*.9;winL.userData.target=0}
+  if(fade>0){R.toneMappingExposure=Math.max(0,R.toneMappingExposure-dt*.8)}
+  R.render(scene,cam)}
+requestAnimationFrame(frame);
+addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.fov=innerWidth<innerHeight?82:70;cam.updateProjectionMatrix();R.setSize(innerWidth,innerHeight)});
+dispatchEvent(new Event('resize'));
+window.__t={S,ACT,P,openCrate,showScale,leave};
+}
+</script>
+</body>
+</html>
